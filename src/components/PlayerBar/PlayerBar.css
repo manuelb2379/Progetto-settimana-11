@@ -248,10 +248,16 @@
   cursor: default;
 }
 
-/* player a tutto schermo */
+/* player a tutto schermo: alto quanto lo schermo visibile, senza barra di scorrimento */
 .modale-player {
+  min-height: 0; /* toglie il 100vh di .app, che sul telefono è più alto dello schermo visibile */
+  height: 100dvh;
   border: none;
   border-radius: 0;
+}
+
+.modale-player .modal-body {
+  overflow: hidden;
 }
 
 .btn-chiudi-modale {
@@ -274,7 +280,7 @@
 .copertina-modale {
   display: block;
   touch-action: none; /* il trascinamento della copertina non fa scorrere la pagina */
-  width: 100%;
+  width: min(100%, 42dvh); /* su schermi bassi la copertina si rimpicciolisce e tutto resta visibile */
   aspect-ratio: 1;
   margin: 0 auto;
   border-radius: 8px;
@@ -294,6 +300,13 @@
 .contenuto-modale .btn-play {
   width: 3.5rem;
   height: 3.5rem;
+}
+
+/* telefono in orizzontale: poco spazio in altezza, il volume del player grande si nasconde */
+@media (max-height: 500px) {
+  .volume-modale {
+    display: none !important; /* serve !important per battere d-flex di bootstrap */
+  }
 }
 
 @media (max-width: 935.98px) {

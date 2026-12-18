@@ -402,7 +402,7 @@ const PlayerBar = () => {
               <img
                 src={brano.album.cover_big}
                 alt={`Copertina di ${brano.album.title}`}
-                className="copertina-modale mb-4"
+                className="copertina-modale mb-3"
                 draggable={false}
                 onPointerDown={iniziaChiusura}
                 onPointerMove={trascinaChiusura}
@@ -411,12 +411,12 @@ const PlayerBar = () => {
               />
 
               <h2 className="h4 fw-bold mb-1 text-truncate">{brano.title}</h2>
-              <p className="testo-tenue mb-4 text-truncate">{brano.artist.name}</p>
+              <p className="testo-tenue mb-3 text-truncate">{brano.artist.name}</p>
 
               <div className="mb-3">{avanzamentoBrano}</div>
               {comandi}
 
-              <div className="volume-modale d-flex align-items-center gap-2 mt-4">{volumeOrizzontale}</div>
+              <div className="volume-modale d-flex align-items-center gap-2 mt-3">{volumeOrizzontale}</div>
             </div>
           </Modal.Body>
         )}
