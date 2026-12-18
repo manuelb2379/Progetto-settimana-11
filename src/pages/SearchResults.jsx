@@ -20,10 +20,12 @@ const SearchResults = () => {
 
   const [ordine, setOrdine] = useState('rilevanza');
 
-  // nuova ricerca ogni volta che cambia q
+  // nuova ricerca ogni volta che cambia q, quella vecchia viene annullata
   useEffect(() => {
     if (q.trim().length < 3) return;
-    dispatch(searchSongs(q));
+    const richiesta = dispatch(searchSongs(q));
+
+    return () => richiesta.abort();
   }, [q, dispatch]);
 
   if (q.trim().length < 3) {

@@ -53,11 +53,13 @@ Legenda: ✅ fatto · ❌ non fatto
 - ✅ Una slice per ogni parte dello stato: home, ricerca, preferiti
 - ✅ Fetch con `createAsyncThunk`, selettori scritti accanto alle slice
 - ✅ Numero dei preferiti e durata totale calcolati dallo stato, non salvati
+- ✅ La ricerca precedente viene annullata quando ne parte una nuova o si cambia pagina (`AbortController` e cleanup di `useEffect`)
 
 ### Aggiunte personali (non richieste dalla traccia)
 
 - ✅ Home con tre sezioni: Rock Classics, Pop Culture e Hip Hop, con un solo thunk per tutte
 - ✅ Caroselli orizzontali nella Home con le frecce ‹ ›, con tutti i brani restituiti dall'API
+- ✅ Responsive: sotto i 936px la sidebar lascia il posto a una barra in alto con logo, menu e ricerca
 - ✅ Bottone "GO" disattivato sotto i 3 caratteri
 - ✅ Preferiti con numero dei brani e durata totale
 - ✅ "Svuota" con richiesta di conferma, e il preferito più recente compare per primo
@@ -74,8 +76,9 @@ src/
 ├── assets/
 │ └── logo.png → immagine del logo
 ├── components/
+│ ├── BarraMobile.jsx → logo, menu col badge e ricerca sugli schermi stretti
 │ ├── FormRicerca.jsx → input controllato, porta su /search?q=
-│ ├── Layout.jsx → sidebar, voci in alto e Outlet
+│ ├── Layout.jsx → sidebar, barra mobile, voci in alto e Outlet
 │ ├── Logo.jsx → immagine e scritta Spotifake
 │ ├── Sidebar.jsx → logo, menu col badge, ricerca, Sign Up e Login
 │ ├── SongCard.jsx → copertina, brano, artista, album e cuore
@@ -109,6 +112,14 @@ src/
 | `liked`  | brani preferiti interi                         | sì      | `toggleLike`, `svuotaPreferiti` |
 
 I preferiti sono salvati nel browser con la chiave `spotifake-stato`.
+
+## Layout responsive
+
+| Larghezza       | Cosa si vede                                                              |
+| --------------- | ------------------------------------------------------------------------- |
+| fino a 767px    | barra mobile in alto, voci in alto nascoste, card dei caroselli da 150px |
+| da 768 a 935px  | barra mobile in alto e voci in alto, card dei caroselli da 200px          |
+| da 936px in su  | sidebar fissa a sinistra, barra mobile nascosta                           |
 
 ## Rotte
 

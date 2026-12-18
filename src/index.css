@@ -136,3 +136,29 @@
 .btn-cuore.attivo {
   color: var(--accento);
 }
+
+/* barra in alto per gli schermi stretti, nascosta su quelli larghi */
+.barra-mobile {
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--pannello);
+  padding: 0.75rem 1rem;
+}
+
+/* sotto i 936px la sidebar lascia il posto alla barra mobile */
+@media (max-width: 935.98px) {
+  .sidebar {
+    display: none;
+  }
+
+  .barra-mobile {
+    display: block;
+  }
+
+  .contenuto {
+    margin-left: 0;
+    padding: 1rem;
+  }
+}
