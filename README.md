@@ -37,7 +37,7 @@ Legenda: ✅ fatto · ❌ non fatto
 - ✅ Coda del player con Precedente/Successivo e passaggio automatico al brano dopo
 - ✅ "Ascoltati di recente" con `extraReducers`
 - ✅ Pagina Artista con RTK Query
-- ✅ Almeno 3 test: 13 test in 5 file con Vitest e Testing Library
+- ✅ Almeno 3 test: 15 test in 6 file con Vitest e Testing Library
 
 ### Extra
 
@@ -82,7 +82,8 @@ Legenda: ✅ fatto · ❌ non fatto
 - ✅ La coda è la sezione o la lista da cui parte il brano, e nei Preferiti c'è "Riproduci tutti"
 - ✅ Ripeti il brano in corso, oltre alla riproduzione casuale
 - ✅ La casuale non ripete un brano finché non sono passati tutti: poi il player si ferma, e ⏮ torna al brano ascoltato prima
-- ✅ Volume fluido con la percentuale che compare sopra il cursore mentre lo si trascina, e sul telefono un volume verticale che si apre dal player
+- ✅ Volume fluido e colorato di verde fino al livello scelto, con la percentuale sopra il cursore mentre lo si trascina, e sul telefono un volume verticale che si apre dal player
+- ✅ Toccando copertina o titolo nel player si apre il player a tutto schermo, con copertina grande e gli stessi comandi; sul telefono si chiude con la freccia, con il tasto indietro o trascinando la copertina verso il basso
 - ✅ Nome dell'artista e titolo dell'album nelle card portano alle loro pagine, con un bottone "Riproduci"
 - ✅ Bottone del tema sempre visibile in alto a destra, anche sul telefono
 - ✅ "Ascoltati di recente" registra ogni brano che passa dal player: click, ⏭ ⏮, passaggio automatico e casuale
@@ -108,7 +109,7 @@ src/
 │ ├── Layout/ → Layout.jsx e .css: sidebar, barra mobile, voci in alto, Outlet e player
 │ ├── ListaBrani/ → ListaBrani.jsx e .css: lista dei brani delle pagine artista e album
 │ ├── Logo/ → Logo.jsx: immagine e scritta Spotifake
-│ ├── PlayerBar/ → PlayerBar.jsx e .css: audio, comandi, avanzamento, durata e volume del player
+│ ├── PlayerBar/ → PlayerBar.jsx, .css e .test.jsx: audio, comandi, avanzamento, durata, volume e player a tutto schermo
 │ ├── Sidebar/ → Sidebar.jsx e .css: logo, menu col badge, ricerca, Sign Up e Login
 │ ├── SongCard/ → SongCard.jsx, .css e .test.jsx: copertina cliccabile, brano, link all'artista e cuore, con i test di link, cuore e play
 │ ├── SongCarousel/ → SongCarousel.jsx: carosello dei brani della home con spinner ed errore
@@ -242,6 +243,7 @@ npm test
 | `redux/recentSlice.test.js` | ascoltati di recente senza doppioni e al massimo 8 |
 | `components/SongCard/SongCard.test.jsx` | titolo e link all'artista, il cuore aggiunge e toglie dai preferiti, la copertina fa partire il player |
 | `components/FormRicerca/FormRicerca.test.jsx` | il bottone GO si attiva solo con almeno 3 caratteri |
+| `components/PlayerBar/PlayerBar.test.jsx` | il player a tutto schermo si apre, la pausa funziona e si chiude, anche con il tasto indietro |
 
 ## Pubblicazione
 

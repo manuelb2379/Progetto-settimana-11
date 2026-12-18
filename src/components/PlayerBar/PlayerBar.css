@@ -82,13 +82,44 @@
   box-shadow: 0 8px 24px #00000066;
 }
 
-/* il range diventa verticale, con il massimo in alto */
-.range-verticale {
-  writing-mode: vertical-lr;
-  direction: rtl;
+/* volume verticale fatto a mano: traccia grigia, parte verde dal basso e pallino */
+.cursore-verticale {
+  position: relative;
+  display: flex;
+  justify-content: center;
   width: 1.5rem;
   height: 120px;
-  accent-color: var(--accento);
+  cursor: pointer;
+  touch-action: none; /* trascinando col dito la pagina non scorre */
+}
+
+.traccia-verticale {
+  position: relative;
+  width: 6px;
+  height: 100%;
+  border-radius: 3px;
+  overflow: hidden;
+  background-color: var(--traccia);
+}
+
+.riempimento-verticale {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--accento);
+}
+
+.pallino-verticale {
+  position: absolute;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--testo);
+  box-shadow: 0 1px 4px #00000066;
+  transform: translate(-50%, 50%);
+  pointer-events: none;
 }
 
 .copertina-vuota {
@@ -181,12 +212,88 @@
   pointer-events: none;
 }
 
-.player-volume .form-range::-webkit-slider-thumb {
+/* volume orizzontale: la parte fino al pallino è verde, il resto grigio */
+.range-volume::-webkit-slider-thumb {
   background-color: var(--accento);
 }
 
-.player-volume .form-range::-moz-range-thumb {
+.range-volume::-moz-range-thumb {
   background-color: var(--accento);
+}
+
+.range-volume::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, var(--accento) var(--riempimento), var(--traccia) var(--riempimento));
+}
+
+.range-volume::-moz-range-track {
+  background-color: var(--traccia);
+}
+
+.range-volume::-moz-range-progress {
+  height: 0.5rem;
+  border-radius: 1rem;
+  background-color: var(--accento);
+}
+
+/* copertina e titolo del player sono bottoni che aprono il player a tutto schermo */
+.btn-apri-player {
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+
+.btn-apri-player:disabled {
+  cursor: default;
+}
+
+/* player a tutto schermo */
+.modale-player {
+  border: none;
+  border-radius: 0;
+}
+
+.btn-chiudi-modale {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: 1.4rem;
+}
+
+.contenuto-modale {
+  width: min(90vw, 420px);
+  text-align: center;
+  transition: transform 0.2s, opacity 0.2s; /* se lo si lascia prima dei 120px torna su piano */
+}
+
+.contenuto-modale.trascinando {
+  transition: none; /* mentre il dito si muove segue senza ritardo */
+}
+
+.copertina-modale {
+  display: block;
+  touch-action: none; /* il trascinamento della copertina non fa scorrere la pagina */
+  width: 100%;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border-radius: 8px;
+  object-fit: cover;
+  box-shadow: 0 12px 40px #00000080;
+}
+
+/* nel player grande i comandi sono più grandi e più distanti anche sul telefono */
+.contenuto-modale .comandi-player {
+  gap: 1.5rem !important;
+}
+
+.contenuto-modale .btn-player {
+  font-size: 1.4rem;
+}
+
+.contenuto-modale .btn-play {
+  width: 3.5rem;
+  height: 3.5rem;
 }
 
 @media (max-width: 935.98px) {
