@@ -1,0 +1,10 @@
+/* card di un album nella ricerca */
+.card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.card-link:hover {
+  color: inherit;
+}

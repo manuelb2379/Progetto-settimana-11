@@ -58,6 +58,7 @@ Legenda: ✅ fatto · ❌ non fatto
 - ✅ Le sezioni della Home si scaricano una volta sola (`condition` di `createAsyncThunk`), per non superare il limite di richieste del proxy (errore 429)
 - ✅ Il numero casuale della riproduzione casuale si crea nel `prepare` dell'azione, così il reducer resta puro
 - ✅ Il tema non sta in Redux ma in un Context, perché serve solo all'aspetto e non ai dati
+- ✅ Ogni componente e pagina ha la sua cartella con il suo file CSS; in `index.css` restano solo colori, temi e classi usate da più componenti
 
 ### Aggiunte personali (non richieste dalla traccia)
 
@@ -98,28 +99,28 @@ src/
 │ └── logo.png → immagine del logo
 ├── context/
 │ └── TemaContext.jsx → TemaProvider e useTema, tema salvato nel browser
-├── components/
-│ ├── AlbumCard.jsx → card di un album nei risultati della ricerca
-│ ├── ArtistCard.jsx → card rotonda di un artista nei risultati della ricerca
-│ ├── BarraMobile.jsx → logo, menu col badge e ricerca sugli schermi stretti
-│ ├── Carosello.jsx → titolo, frecce e riga che scorre in orizzontale, usato da home, artista e album
-│ ├── FormRicerca.jsx → input controllato, porta su /search?q=
-│ ├── Layout.jsx → sidebar, barra mobile, voci in alto e Outlet
-│ ├── Logo.jsx → immagine e scritta Spotifake
-│ ├── PlayerBar.jsx → audio, comandi, avanzamento, durata e volume del player
-│ ├── Sidebar.jsx → logo, menu col badge, ricerca, Sign Up e Login
-│ ├── ListaBrani.jsx → lista dei brani delle pagine artista e album
-│ ├── SongCard.jsx → copertina cliccabile, brano, link all'artista e cuore
-│ ├── SongCarousel.jsx → carosello dei brani della home con spinner ed errore
-│ ├── SongGrid.jsx → titolo, spinner, errore e griglia delle card di ricerca e preferiti
-│ └── TopNav.jsx → voci solo grafiche in alto e bottone del tema
-├── pages/
-│ ├── Album.jsx → copertina, artista, durata, lista dei brani e altri album dell'artista
-│ ├── Artista.jsx → foto, fan, lista dei brani più popolari e artisti simili
-│ ├── Home.jsx → ascoltati di recente e tre caroselli con gli artisti di ogni genere
-│ ├── NotFound.jsx → pagina 404
-│ ├── Preferiti.jsx → riepilogo, riproduci tutti, svuota e griglia
-│ └── SearchResults.jsx → ricerca e filtro per Tutti, Brani, Album e Artisti
+├── components/ → ogni componente nella sua cartella, con il suo css se ne ha uno
+│ ├── AlbumCard/ → AlbumCard.jsx e .css: card di un album nei risultati della ricerca
+│ ├── ArtistCard/ → ArtistCard.jsx e .css: card rotonda di un artista nei risultati della ricerca
+│ ├── BarraMobile/ → BarraMobile.jsx e .css: logo, menu col badge e ricerca sugli schermi stretti
+│ ├── Carosello/ → Carosello.jsx e .css: titolo, frecce e riga che scorre in orizzontale
+│ ├── FormRicerca/ → FormRicerca.jsx: input controllato, porta su /search?q=
+│ ├── Layout/ → Layout.jsx e .css: sidebar, barra mobile, voci in alto, Outlet e player
+│ ├── ListaBrani/ → ListaBrani.jsx e .css: lista dei brani delle pagine artista e album
+│ ├── Logo/ → Logo.jsx: immagine e scritta Spotifake
+│ ├── PlayerBar/ → PlayerBar.jsx e .css: audio, comandi, avanzamento, durata e volume del player
+│ ├── Sidebar/ → Sidebar.jsx e .css: logo, menu col badge, ricerca, Sign Up e Login
+│ ├── SongCard/ → SongCard.jsx e .css: copertina cliccabile, brano, link all'artista e cuore
+│ ├── SongCarousel/ → SongCarousel.jsx: carosello dei brani della home con spinner ed errore
+│ ├── SongGrid/ → SongGrid.jsx: titolo, spinner, errore e griglia delle card di ricerca e preferiti
+│ └── TopNav/ → TopNav.jsx e .css: voci solo grafiche in alto e bottone del tema
+├── pages/ → stessa regola dei componenti
+│ ├── Album/ → Album.jsx e .css: copertina, artista, durata, lista dei brani e altri album dell'artista
+│ ├── Artista/ → Artista.jsx e .css: foto, fan, lista dei brani più popolari e artisti simili
+│ ├── Home/ → Home.jsx: ascoltati di recente e tre caroselli con gli artisti di ogni genere
+│ ├── NotFound/ → NotFound.jsx: pagina 404
+│ ├── Preferiti/ → Preferiti.jsx: riepilogo, riproduci tutti, svuota e griglia
+│ └── SearchResults/ → SearchResults.jsx: ricerca e filtro per Tutti, Brani, Album e Artisti
 ├── redux/
 │ ├── deezerApi.js → RTK Query: artista, suoi brani più popolari e suoi album, singolo brano e album
 │ ├── homeSlice.js → createAsyncThunk delle sezioni: più ricerche insieme, ordinate per rank
@@ -132,7 +133,7 @@ src/
 ├── utils/
 │ └── formato.js → formatTime e durata totale
 ├── App.jsx → rotte annidate nel Layout
-├── index.css → colori e regole personalizzate
+├── index.css → stili generali: colori, temi e classi usate da più componenti
 └── main.jsx → Provider, TemaProvider, BrowserRouter e import di Bootstrap e CSS
 ```
 
@@ -177,7 +178,7 @@ src/
 
 - [Redux Toolkit](https://redux-toolkit.js.org/) per store, slice, `createAsyncThunk` e RTK Query
 - [React Redux](https://react-redux.js.org/) per `Provider`, `useSelector` e `useDispatch`
-- [React Router](https://reactrouter.com/) per le rotte, i parametri `:nome` e `:id` e la query `?q=`
+- [React Router](https://reactrouter.com/) per le rotte, il parametro `:id` e la query `?q=`
 - [React Bootstrap](https://react-bootstrap.github.io/) per griglia, bottoni, form, spinner e alert
 - [Bootstrap 5.3](https://getbootstrap.com/) per le classi utility
 - [React Icons](https://react-icons.github.io/react-icons/) con il set `fa` per casa, cuore, cestino, frecce, comandi del player, sole e luna

@@ -15,10 +15,11 @@ import {
   selectHaSuccessivo,
   selectRipeti,
   selectCasuale,
-} from '../redux/playerSlice';
-import { useGetBranoQuery } from '../redux/deezerApi';
-import { anteprimaScaduta } from '../api/deezer';
-import { formatTime } from '../utils/formato';
+} from '../../redux/playerSlice';
+import { useGetBranoQuery } from '../../redux/deezerApi';
+import { anteprimaScaduta } from '../../api/deezer';
+import { formatTime } from '../../utils/formato';
+import './PlayerBar.css';
 
 /* barra del player fissa in basso, sempre visibile anche prima di scegliere un brano */
 const PlayerBar = () => {
@@ -153,37 +154,6 @@ const PlayerBar = () => {
           >
             <FaRedo />
           </button>
-
-          {/* volume del telefono: il bottone apre un cursore verticale sopra il player */}
-          <div className="volume-mobile">
-            <button
-              type="button"
-              className={`btn-player ${volumeAperto ? 'attivo' : ''}`}
-              onClick={() => setVolumeAperto(!volumeAperto)}
-              aria-label="Volume"
-              aria-expanded={volumeAperto}
-            >
-              {muto || volume === 0 ? <FaVolumeMute /> : <FaVolumeUp />}
-            </button>
-
-            {volumeAperto && (
-              <div className="popup-volume">
-                <span className="small fw-bold">{percentualeVolume}%</span>
-                {/* range normale del browser e non quello di bootstrap, che in verticale sposta il pallino di lato */}
-                <input
-                  type="range"
-                  className="range-verticale"
-                  min={0}
-                  max={1}
-                  step={0.01}
-                  value={volume}
-                  onChange={cambiaVolume}
-                  aria-label="Volume"
-                  aria-valuetext={`${percentualeVolume}%`}
-                />
-              </div>
-            )}
-          </div>
         </div>
 
         <div className="d-flex align-items-center gap-2 small">
@@ -193,6 +163,37 @@ const PlayerBar = () => {
           </div>
           <span>{formatTime(brano?.duration)}</span>
         </div>
+      </div>
+
+      {/* volume del telefono, a destra dei comandi: il bottone apre un cursore verticale sopra il player */}
+      <div className="volume-mobile">
+        <button
+          type="button"
+          className={`btn-player ${volumeAperto ? 'attivo' : ''}`}
+          onClick={() => setVolumeAperto(!volumeAperto)}
+          aria-label="Volume"
+          aria-expanded={volumeAperto}
+        >
+          {muto || volume === 0 ? <FaVolumeMute /> : <FaVolumeUp />}
+        </button>
+
+        {volumeAperto && (
+          <div className="popup-volume">
+            <span className="small fw-bold">{percentualeVolume}%</span>
+            {/* range normale del browser e non quello di bootstrap, che in verticale sposta il pallino di lato */}
+            <input
+              type="range"
+              className="range-verticale"
+              min={0}
+              max={1}
+              step={0.01}
+              value={volume}
+              onChange={cambiaVolume}
+              aria-label="Volume"
+              aria-valuetext={`${percentualeVolume}%`}
+            />
+          </div>
+        )}
       </div>
 
       {/* volume */}

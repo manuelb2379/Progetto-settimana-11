@@ -1,5 +1,6 @@
 import { FaSun, FaMoon } from 'react-icons/fa';
-import { useTema } from '../context/TemaContext';
+import { useTema } from '../../context/TemaContext';
+import './TopNav.css';
 
 const VOCI = ['Trending', 'Podcast', 'Moods and genres', 'New releases', 'Discover'];
 

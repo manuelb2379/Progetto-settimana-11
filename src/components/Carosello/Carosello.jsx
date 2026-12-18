@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
+import './Carosello.css';
 
 /* titolo con le frecce e riga che scorre in orizzontale, le celle arrivano come children */
 const Carosello = ({ titolo, children }) => {

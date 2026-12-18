@@ -1,0 +1,16 @@
+/* barra in alto per gli schermi stretti, nascosta su quelli larghi */
+.barra-mobile {
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--pannello);
+  padding: 0.75rem 1rem;
+}
+
+@media (max-width: 935.98px) {
+  .barra-mobile {
+    display: block;
+    position: static; /* sul telefono la barra scorre via con la pagina */
+  }
+}

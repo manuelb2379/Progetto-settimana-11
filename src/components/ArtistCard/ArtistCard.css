@@ -1,0 +1,27 @@
+/* card rotonda di un artista */
+.card-artista {
+  display: block;
+  height: 100%;
+  padding: 0.6rem;
+  text-align: center;
+  border-radius: 6px;
+  color: inherit;
+  text-decoration: none;
+  font-size: 0.75rem;
+  transition: background-color 0.2s;
+}
+
+.card-artista:hover {
+  color: inherit;
+  background-color: var(--carta);
+}
+
+.foto-card-artista {
+  display: block;
+  width: 85%;
+  margin: 0 auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 8px 24px #00000066;
+}

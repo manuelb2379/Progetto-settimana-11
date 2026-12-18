@@ -1,5 +1,5 @@
 import { Row, Col, Spinner, Alert } from 'react-bootstrap';
-import SongCard from './SongCard';
+import SongCard from '../SongCard/SongCard';
 
 /* titolo della sezione, stato della richiesta e griglia delle card, children va sotto la griglia */
 const SongGrid = ({

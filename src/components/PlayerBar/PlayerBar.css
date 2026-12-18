@@ -1,0 +1,181 @@
+/* player fisso in basso */
+.player-bar {
+  position: fixed;
+  left: var(--larghezza-sidebar);
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 2fr 1fr;
+  grid-template-areas: 'copertina testo comandi volume';
+  align-items: center;
+  gap: 1rem;
+  min-height: 92px;
+  padding: 0.9rem 1.5rem;
+  background-color: var(--pannello);
+  border-top: 1px solid var(--carta);
+}
+
+/* ogni parte del player nella sua zona della griglia */
+.player-copertina {
+  grid-area: copertina;
+}
+
+.player-testo {
+  grid-area: testo;
+  min-width: 0; /* serve ai puntini dei titoli lunghi */
+}
+
+.player-comandi {
+  grid-area: comandi;
+}
+
+.player-volume {
+  grid-area: volume;
+}
+
+.btn-player {
+  border: none;
+  background: none;
+  color: var(--testo);
+  font-size: 1.1rem;
+}
+
+@media (hover: hover) {
+  /* hover solo dove c'è un mouse: sul telefono resterebbe acceso dopo il tocco e il bottone sembrerebbe ancora attivo */
+  .btn-player:hover:not(:disabled) {
+    color: var(--accento);
+  }
+}
+
+.btn-player:disabled {
+  opacity: 0.3;
+}
+
+.btn-play {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background-color: var(--testo);
+  color: var(--pannello);
+}
+
+/* volume verticale, solo sotto i 936px, a destra dei comandi */
+.volume-mobile {
+  display: none;
+  position: relative;
+  grid-area: volume-telefono;
+}
+
+.popup-volume {
+  position: absolute;
+  bottom: calc(100% + 0.75rem);
+  right: 0; /* allineato al bordo destro del bottone per non uscire dallo schermo */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 0.5rem;
+  border-radius: 8px;
+  background-color: var(--pannello);
+  border: 1px solid var(--traccia);
+  box-shadow: 0 8px 24px #00000066;
+}
+
+/* il range diventa verticale, con il massimo in alto */
+.range-verticale {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 1.5rem;
+  height: 120px;
+  accent-color: var(--accento);
+}
+
+.copertina-vuota {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 0.375rem;
+  background-color: #8a8f99;
+}
+
+@media (hover: hover) {
+  .btn-player.btn-play:hover {
+    background-color: var(--accento);
+    color: #0b0f1a;
+  }
+}
+
+.btn-player.attivo {
+  color: var(--accento);
+}
+
+.barra-avanzamento {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background-color: var(--traccia);
+  cursor: pointer;
+}
+
+.barra-piena {
+  height: 100%;
+  border-radius: 3px;
+  background-color: var(--accento);
+}
+
+/* volume con la percentuale sopra il cursore */
+.contenitore-volume {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.etichetta-volume {
+  position: absolute;
+  bottom: 100%;
+  margin-bottom: 0.3rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+  background-color: var(--accento);
+  color: #0b0f1a;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.player-volume .form-range::-webkit-slider-thumb {
+  background-color: var(--accento);
+}
+
+.player-volume .form-range::-moz-range-thumb {
+  background-color: var(--accento);
+}
+
+@media (max-width: 935.98px) {
+  /* sul telefono copertina e comandi in alto, titolo sotto a sinistra */
+  .player-bar {
+    left: 0;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'copertina comandi volume-telefono'
+      'testo testo testo';
+    row-gap: 0.4rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .player-volume {
+    display: none !important; /* serve !important per battere d-flex di bootstrap */
+  }
+
+  .volume-mobile {
+    display: block;
+  }
+
+  .comandi-player {
+    gap: 0.6rem !important; /* sei bottoni devono stare nella metà del telefono */
+  }
+}

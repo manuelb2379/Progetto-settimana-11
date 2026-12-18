@@ -1,0 +1,7 @@
+/* copertina in alto */
+.copertina-album {
+  width: 180px;
+  height: 180px;
+  border-radius: 8px;
+  object-fit: cover;
+}

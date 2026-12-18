@@ -1,8 +1,9 @@
 import { Link } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 import { FaHeart, FaRegHeart, FaPlay, FaPause } from 'react-icons/fa';
-import { toggleLike, selectIsLiked } from '../redux/likedSlice';
-import { playQueue, playPausa, selectBranoCorrente, selectInRiproduzione } from '../redux/playerSlice';
+import { toggleLike, selectIsLiked } from '../../redux/likedSlice';
+import { playQueue, playPausa, selectBranoCorrente, selectInRiproduzione } from '../../redux/playerSlice';
+import './SongCard.css';
 
 /* lista e indice servono a far partire la coda dal brano cliccato */
 const SongCard = ({ brano, lista = [brano], indice = 0 }) => {

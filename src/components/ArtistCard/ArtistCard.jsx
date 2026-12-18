@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import './ArtistCard.css';
 
 /* card rotonda di un artista nei risultati della ricerca, porta alla sua pagina */
 const ArtistCard = ({ artista }) => {

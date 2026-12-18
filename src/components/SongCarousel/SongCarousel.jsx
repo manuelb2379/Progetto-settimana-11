@@ -1,6 +1,6 @@
 import { Spinner, Alert } from 'react-bootstrap';
-import Carosello from './Carosello';
-import SongCard from './SongCard';
+import Carosello from '../Carosello/Carosello';
+import SongCard from '../SongCard/SongCard';
 
 /* sezione della home con i brani su una riga che scorre in orizzontale */
 const SongCarousel = ({ titolo, brani, caricamento = false, errore = null }) => {

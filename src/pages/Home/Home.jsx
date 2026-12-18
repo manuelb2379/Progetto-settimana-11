@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import SongCarousel from '../components/SongCarousel';
-import { caricaSezione } from '../redux/homeSlice';
-import { selectRecenti } from '../redux/recentSlice';
+import SongCarousel from '../../components/SongCarousel/SongCarousel';
+import { caricaSezione } from '../../redux/homeSlice';
+import { selectRecenti } from '../../redux/recentSlice';
 
 /* per ogni genere gli artisti da cui prendere i brani più popolari */
 const SEZIONI = [

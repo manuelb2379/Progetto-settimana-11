@@ -1,0 +1,12 @@
+/* parte centrale, con lo spazio in fondo per non finire sotto il player */
+.contenuto {
+  margin-left: var(--larghezza-sidebar);
+  padding: 1.5rem 2rem 8rem;
+}
+
+@media (max-width: 935.98px) {
+  .contenuto {
+    margin-left: 0;
+    padding: 1rem 1rem 8rem;
+  }
+}

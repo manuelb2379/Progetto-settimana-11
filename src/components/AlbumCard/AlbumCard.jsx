@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import './AlbumCard.css';
 
 /* card di un album nei risultati della ricerca, porta alla sua pagina */
 const AlbumCard = ({ album, artista }) => {

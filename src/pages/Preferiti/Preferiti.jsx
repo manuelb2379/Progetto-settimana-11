@@ -2,10 +2,10 @@ import { Link } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 import { Button } from 'react-bootstrap';
 import { FaTrash, FaPlay } from 'react-icons/fa';
-import SongGrid from '../components/SongGrid';
-import { selectPreferiti, svuotaPreferiti } from '../redux/likedSlice';
-import { playQueue } from '../redux/playerSlice';
-import { durataTotale } from '../utils/formato';
+import SongGrid from '../../components/SongGrid/SongGrid';
+import { selectPreferiti, svuotaPreferiti } from '../../redux/likedSlice';
+import { playQueue } from '../../redux/playerSlice';
+import { durataTotale } from '../../utils/formato';
 
 const Preferiti = () => {
   const dispatch = useDispatch();

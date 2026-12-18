@@ -1,9 +1,10 @@
 import { Link, NavLink } from 'react-router';
 import { useSelector } from 'react-redux';
 import { FaHome, FaHeart } from 'react-icons/fa';
-import Logo from './Logo';
-import FormRicerca from './FormRicerca';
-import { selectNumeroPreferiti } from '../redux/likedSlice';
+import Logo from '../Logo/Logo';
+import FormRicerca from '../FormRicerca/FormRicerca';
+import { selectNumeroPreferiti } from '../../redux/likedSlice';
+import './BarraMobile.css';
 
 /* barra in alto che prende il posto della sidebar sugli schermi stretti */
 const BarraMobile = () => {

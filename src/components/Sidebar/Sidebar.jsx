@@ -2,9 +2,10 @@ import { Link, NavLink } from 'react-router';
 import { useSelector } from 'react-redux';
 import { Button } from 'react-bootstrap';
 import { FaHome, FaHeart } from 'react-icons/fa';
-import Logo from './Logo';
-import FormRicerca from './FormRicerca';
-import { selectNumeroPreferiti } from '../redux/likedSlice';
+import Logo from '../Logo/Logo';
+import FormRicerca from '../FormRicerca/FormRicerca';
+import { selectNumeroPreferiti } from '../../redux/likedSlice';
+import './Sidebar.css';
 
 const Sidebar = () => {
   const numeroPreferiti = useSelector(selectNumeroPreferiti);

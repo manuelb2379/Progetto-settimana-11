@@ -3,12 +3,13 @@ import { Link, useParams } from 'react-router';
 import { useDispatch } from 'react-redux';
 import { Button, Spinner, Alert } from 'react-bootstrap';
 import { FaPlay } from 'react-icons/fa';
-import ListaBrani from '../components/ListaBrani';
-import Carosello from '../components/Carosello';
-import AlbumCard from '../components/AlbumCard';
-import { useGetAlbumQuery, useGetAlbumArtistaQuery } from '../redux/deezerApi';
-import { playQueue } from '../redux/playerSlice';
-import { durataTotale } from '../utils/formato';
+import ListaBrani from '../../components/ListaBrani/ListaBrani';
+import Carosello from '../../components/Carosello/Carosello';
+import AlbumCard from '../../components/AlbumCard/AlbumCard';
+import { useGetAlbumQuery, useGetAlbumArtistaQuery } from '../../redux/deezerApi';
+import { playQueue } from '../../redux/playerSlice';
+import { durataTotale } from '../../utils/formato';
+import './Album.css';
 
 const Album = () => {
   const { id } = useParams();

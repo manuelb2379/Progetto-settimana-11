@@ -1,0 +1,76 @@
+/* lista dei brani nelle pagine artista e album */
+.lista-brani {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.riga-brano {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  transition: background-color 0.2s;
+}
+
+.riga-brano:hover {
+  background-color: var(--carta);
+}
+
+.btn-copertina-riga {
+  position: relative;
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+.btn-copertina-riga img {
+  display: block;
+  border-radius: 4px;
+}
+
+/* icona play sopra la copertina piccola, compare al passaggio del mouse sulla riga */
+.icona-riga {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  background-color: #00000099;
+  color: #ffffff;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.riga-brano:hover .icona-riga,
+.riga-brano.in-corso .icona-riga {
+  opacity: 1;
+}
+
+.btn-titolo-riga {
+  display: block;
+  max-width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--testo);
+  font-weight: 700;
+  text-align: left;
+}
+
+.riga-brano.in-corso .btn-titolo-riga {
+  color: var(--accento);
+}
+
+.link-riga {
+  color: var(--testo-tenue);
+  text-decoration: none;
+}
+
+.link-riga:hover {
+  color: var(--testo);
+  text-decoration: underline;
+}

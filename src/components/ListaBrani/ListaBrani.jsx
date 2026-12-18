@@ -1,9 +1,10 @@
 import { Link } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 import { FaHeart, FaRegHeart, FaPlay, FaPause } from 'react-icons/fa';
-import { toggleLike, selectIsLiked } from '../redux/likedSlice';
-import { playQueue, playPausa, selectBranoCorrente, selectInRiproduzione } from '../redux/playerSlice';
-import { formatTime } from '../utils/formato';
+import { toggleLike, selectIsLiked } from '../../redux/likedSlice';
+import { playQueue, playPausa, selectBranoCorrente, selectInRiproduzione } from '../../redux/playerSlice';
+import { formatTime } from '../../utils/formato';
+import './ListaBrani.css';
 
 /* una riga: copertina e titolo fanno partire il brano, sotto l'album o l'artista, a destra durata e cuore */
 const RigaBrano = ({ brano, lista, indice, dettaglio }) => {

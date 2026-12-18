@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 import { ButtonGroup, Button, Row, Col, Spinner, Alert } from 'react-bootstrap';
-import SongGrid from '../components/SongGrid';
-import AlbumCard from '../components/AlbumCard';
-import ArtistCard from '../components/ArtistCard';
-import { searchSongs, caricaAltriBrani } from '../redux/searchSlice';
+import SongGrid from '../../components/SongGrid/SongGrid';
+import AlbumCard from '../../components/AlbumCard/AlbumCard';
+import ArtistCard from '../../components/ArtistCard/ArtistCard';
+import { searchSongs, caricaAltriBrani } from '../../redux/searchSlice';
 
 const FILTRI = [
   { valore: 'tutti', etichetta: 'Tutti' },

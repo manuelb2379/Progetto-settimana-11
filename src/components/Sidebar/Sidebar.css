@@ -1,0 +1,32 @@
+/* sidebar fissa a sinistra */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--larghezza-sidebar);
+  background-color: var(--pannello);
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+/* cookie policy e privacy in fondo alla sidebar */
+.link-legale {
+  color: var(--testo-tenue);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.link-legale:hover {
+  color: var(--accento);
+  text-decoration: underline;
+}
+
+@media (max-width: 935.98px) {
+  /* sotto i 936px la sidebar lascia il posto alla barra mobile */
+  .sidebar {
+    display: none;
+  }
+}
