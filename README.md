@@ -11,7 +11,8 @@
 ![Deezer](https://img.shields.io/badge/Deezer-API-A238FF?labelColor=555)
 
 App musicale in stile Spotify realizzata in React, con lo stato gestito da Redux. I brani arrivano dall'API di Deezer:
-si cercano brani, si ordinano i risultati e si salvano i preferiti, che restano dopo il refresh.
+si cercano brani, si ascoltano le anteprime con un player che gestisce la coda, si salvano i preferiti
+e si aprono le pagine di artisti e album. Preferiti, ascoltati di recente e tema restano dopo il refresh.
 
 ## Funzionalità
 
@@ -28,21 +29,21 @@ Legenda: ✅ fatto · ❌ non fatto
 
 - ✅ Persistenza in `localStorage`: `loadState` in `preloadedState` e `saveState` in `store.subscribe`
 - ✅ Badge con il numero di preferiti nella sidebar
-- ✅ Ordinamento dei risultati per rilevanza, titolo o durata
+- ✅ Ordinamento e filtro dei risultati: Tutti, Brani, Album e Artisti
 - ✅ Pagina 404
 
 ### Versione avanzata
 
 - ✅ Coda del player con Precedente/Successivo e passaggio automatico al brano dopo
-- ❌ "Ascoltati di recente" con `extraReducers`
-- ❌ Pagina Artista con RTK Query
+- ✅ "Ascoltati di recente" con `extraReducers`
+- ✅ Pagina Artista con RTK Query
 - ❌ Almeno 3 test
 
 ### Extra
 
-- ❌ Riproduzione casuale
-- ❌ Pagina Album
-- ❌ Tema chiaro/scuro con Context
+- ✅ Riproduzione casuale
+- ✅ Pagina Album
+- ✅ Tema chiaro/scuro con Context
 - ❌ Conversione a TypeScript
 
 ### Scelte di sviluppo
@@ -50,62 +51,89 @@ Legenda: ✅ fatto · ❌ non fatto
 - ✅ Solo componenti a funzione con gli hook, niente classi
 - ✅ `BrowserRouter` e `Provider` in `main.jsx`, `Routes` e `Route` in `App.jsx`
 - ✅ Un solo file CSS, il resto con React Bootstrap e le classi utility
-- ✅ Una slice per ogni parte dello stato: home, ricerca, preferiti
-- ✅ Fetch con `createAsyncThunk`, selettori scritti accanto alle slice
+- ✅ Una slice per ogni parte dello stato: home, ricerca, preferiti, player e ascoltati di recente
+- ✅ Fetch con `createAsyncThunk` per home e ricerca, RTK Query per le pagine Artista e Album, selettori scritti accanto alle slice
 - ✅ Numero dei preferiti e durata totale calcolati dallo stato, non salvati
 - ✅ La ricerca precedente viene annullata quando ne parte una nuova o si cambia pagina (`AbortController` e cleanup di `useEffect`)
+- ✅ Le sezioni della Home si scaricano una volta sola (`condition` di `createAsyncThunk`), per non superare il limite di richieste del proxy (errore 429)
+- ✅ Il numero casuale della riproduzione casuale si crea nel `prepare` dell'azione, così il reducer resta puro
+- ✅ Il tema non sta in Redux ma in un Context, perché serve solo all'aspetto e non ai dati
 
 ### Aggiunte personali (non richieste dalla traccia)
 
-- ✅ Home con tre sezioni: Rock Classics, Pop Culture e Hip Hop, con un solo thunk per tutte
-- ✅ Caroselli orizzontali nella Home con le frecce ‹ ›, con tutti i brani restituiti dall'API
+- ✅ Home con tre generi: Rock Classics, Pop Culture e Hip Hop, ognuno con i 25 brani più popolari (`rank`) di tre artisti del genere, con un solo thunk per tutte
+- ✅ Caroselli orizzontali nella Home con le frecce ‹ ›
 - ✅ Responsive: sotto i 936px la sidebar lascia il posto a una barra in alto con logo, menu e ricerca
 - ✅ Bottone "GO" disattivato sotto i 3 caratteri
 - ✅ Preferiti con numero dei brani e durata totale
 - ✅ "Svuota" con richiesta di conferma, e il preferito più recente compare per primo
 - ✅ Nome e logo inventati: Spotifake, con un cerchio turchese e barre da equalizzatore a forma di "V"
 - ✅ Voci in alto (Trending, Podcast…) e bottoni Sign Up/Login solo grafici
-- ✅ Card che si sollevano al passaggio del mouse
-- ✅ Player in basso con play/pausa, barra di avanzamento cliccabile e volume con muto
+- ✅ Card tutte uguali che si sollevano al passaggio del mouse, con titolo, artista e cuore dei preferiti in un cerchio verde chiaro
+- ✅ Ricerca divisa in sezioni (prima i brani, poi gli album, in fondo gli artisti) con card rotonde per gli artisti
+- ✅ Bottone "Carica altri" dopo 12 brani e dopo 6 album, che chiede altri brani all'API quando quelli scaricati finiscono
+- ✅ Pagine Artista e Album con una lista dei brani: titolo, album o artista sotto, durata e cuore dei preferiti
+- ✅ Nelle pagine Artista e Album la foto o la copertina fa anche da sfondo trasparente, intera, che sfuma verso il basso
+- ✅ In fondo alla pagina Artista un carosello di artisti simili, in fondo alla pagina Album gli altri album dello stesso artista
+- ✅ Player in basso sempre visibile, con play/pausa, barra di avanzamento cliccabile, durata del brano e volume con muto
+- ✅ Logo di Spotifake come favicon
 - ✅ Click sulla copertina per ascoltare l'anteprima, il brano in corso ha il bordo turchese
 - ✅ La coda è la sezione o la lista da cui parte il brano, e nei Preferiti c'è "Riproduci tutti"
+- ✅ Ripeti il brano in corso, oltre alla riproduzione casuale
+- ✅ La casuale non ripete un brano finché non sono passati tutti: poi il player si ferma, e ⏮ torna al brano ascoltato prima
+- ✅ Volume fluido con la percentuale che compare sopra il cursore mentre lo si trascina, e sul telefono un volume verticale che si apre dal player
+- ✅ Nome dell'artista e titolo dell'album nelle card portano alle loro pagine, con un bottone "Riproduci"
+- ✅ Bottone del tema sempre visibile in alto a destra, anche sul telefono
+- ✅ "Ascoltati di recente" registra ogni brano che passa dal player: click, ⏭ ⏮, passaggio automatico e casuale
+- ✅ Le anteprime scadute dei brani salvati (preferiti e recenti) vengono richieste di nuovo prima di suonarle
+- ✅ Effetti al passaggio del mouse sulle voci in alto, sui comandi del player e su Cookie Policy e Privacy
 
 ## Struttura del progetto
 
 ```
 src/
 ├── api/
-│ └── deezer.js → indirizzo dell'API e funzione cercaBrani
+│ └── deezer.js → indirizzo dell'API, cercaBrani e controllo delle anteprime scadute
 ├── assets/
 │ └── logo.png → immagine del logo
+├── context/
+│ └── TemaContext.jsx → TemaProvider e useTema, tema salvato nel browser
 ├── components/
+│ ├── AlbumCard.jsx → card di un album nei risultati della ricerca
+│ ├── ArtistCard.jsx → card rotonda di un artista nei risultati della ricerca
 │ ├── BarraMobile.jsx → logo, menu col badge e ricerca sugli schermi stretti
+│ ├── Carosello.jsx → titolo, frecce e riga che scorre in orizzontale, usato da home, artista e album
 │ ├── FormRicerca.jsx → input controllato, porta su /search?q=
 │ ├── Layout.jsx → sidebar, barra mobile, voci in alto e Outlet
 │ ├── Logo.jsx → immagine e scritta Spotifake
-│ ├── PlayerBar.jsx → audio, comandi, avanzamento e volume del player
+│ ├── PlayerBar.jsx → audio, comandi, avanzamento, durata e volume del player
 │ ├── Sidebar.jsx → logo, menu col badge, ricerca, Sign Up e Login
-│ ├── SongCard.jsx → copertina cliccabile, brano, artista, album e cuore
-│ ├── SongCarousel.jsx → titolo, frecce e riga dei brani che scorre in orizzontale
+│ ├── ListaBrani.jsx → lista dei brani delle pagine artista e album
+│ ├── SongCard.jsx → copertina cliccabile, brano, link all'artista e cuore
+│ ├── SongCarousel.jsx → carosello dei brani della home con spinner ed errore
 │ ├── SongGrid.jsx → titolo, spinner, errore e griglia delle card di ricerca e preferiti
-│ └── TopNav.jsx → voci solo grafiche in alto
+│ └── TopNav.jsx → voci solo grafiche in alto e bottone del tema
 ├── pages/
-│ ├── Home.jsx → tre caroselli di brani
+│ ├── Album.jsx → copertina, artista, durata, lista dei brani e altri album dell'artista
+│ ├── Artista.jsx → foto, fan, lista dei brani più popolari e artisti simili
+│ ├── Home.jsx → ascoltati di recente e tre caroselli con gli artisti di ogni genere
 │ ├── NotFound.jsx → pagina 404
 │ ├── Preferiti.jsx → riepilogo, riproduci tutti, svuota e griglia
-│ └── SearchResults.jsx → ricerca e ordinamento
+│ └── SearchResults.jsx → ricerca e filtro per Tutti, Brani, Album e Artisti
 ├── redux/
-│ ├── homeSlice.js → createAsyncThunk delle sezioni della home
+│ ├── deezerApi.js → RTK Query: artista, suoi brani più popolari e suoi album, singolo brano e album
+│ ├── homeSlice.js → createAsyncThunk delle sezioni: più ricerche insieme, ordinate per rank
 │ ├── likedSlice.js → preferiti e selettori
-│ ├── localStorage.js → loadState e saveState
-│ ├── playerSlice.js → coda, brano in corso, play e pausa, avanti e indietro
-│ ├── searchSlice.js → createAsyncThunk searchSongs
-│ └── store.js → configureStore, preloadedState e subscribe
+│ ├── localStorage.js → loadState e saveState di preferiti e recenti
+│ ├── playerSlice.js → coda, brano in corso, play e pausa, avanti e indietro, ripeti e casuale
+│ ├── recentSlice.js → ascoltati di recente con extraReducers su branoAscoltato
+│ ├── searchSlice.js → createAsyncThunk searchSongs e caricaAltriBrani
+│ └── store.js → configureStore, middleware di RTK Query, preloadedState e subscribe
 ├── utils/
 │ └── formato.js → formatTime e durata totale
 ├── App.jsx → rotte annidate nel Layout
 ├── index.css → colori e regole personalizzate
-└── main.jsx → Provider, BrowserRouter e import di Bootstrap e CSS
+└── main.jsx → Provider, TemaProvider, BrowserRouter e import di Bootstrap e CSS
 ```
 
 ## Lo stato con Redux
@@ -113,19 +141,26 @@ src/
 | Slice    | Contenuto                                      | Salvata | Chi la modifica                 |
 | -------- | ---------------------------------------------- | ------- | ------------------------------- |
 | `home`   | brani, caricamento ed errore delle tre sezioni | no      | `caricaSezione`                 |
-| `search` | risultati, caricamento ed errore della ricerca | no      | `searchSongs`                   |
+| `search` | risultati, caricamento, errore e fine dei risultati della ricerca | no | `searchSongs`, `caricaAltriBrani` |
 | `liked`  | brani preferiti interi                         | sì      | `toggleLike`, `svuotaPreferiti` |
-| `player` | coda, indice del brano in corso e play/pausa   | no      | `playQueue`, `playPausa`, `avanti`, `indietro` |
+| `player` | coda, brano in corso, play/pausa, ripeti, casuale e brani già suonati | no  | `playQueue`, `playPausa`, `avanti`, `indietro`, `toggleRipeti`, `toggleCasuale` |
+| `recent` | ultimi 8 brani passati dal player, senza doppioni | sì    | `branoAscoltato` (con `extraReducers`) |
+| `deezerApi` | cache di RTK Query per artisti e album      | no      | `getArtista`, `getTopArtista`, `getAlbumArtista`, `getBrano`, `getAlbum` |
 
-I preferiti sono salvati nel browser con la chiave `spotifake-stato`.
+## Dati salvati nel browser
+
+| Chiave            | Contenuto                                  | Chi la scrive     |
+| ----------------- | ------------------------------------------ | ----------------- |
+| `spotifake-stato` | preferiti e ascoltati di recente           | `saveState`       |
+| `spotifake-tema`  | `scuro` o `chiaro`                         | `TemaProvider`    |
 
 ## Layout responsive
 
 | Larghezza       | Cosa si vede                                                              |
 | --------------- | ------------------------------------------------------------------------- |
-| fino a 767px    | barra mobile in alto, voci in alto nascoste, card dei caroselli da 150px |
-| da 768 a 935px  | barra mobile in alto e voci in alto, card dei caroselli da 200px          |
-| da 936px in su  | sidebar fissa a sinistra, barra mobile nascosta                           |
+| fino a 767px    | barra mobile in alto che scorre con la pagina, voci in alto nascoste, card dei caroselli da 150px, volume verticale nel player |
+| da 768 a 935px  | barra mobile in alto che scorre con la pagina e voci in alto, card dei caroselli da 200px, volume verticale nel player |
+| da 936px in su  | sidebar fissa a sinistra, barra mobile nascosta, volume orizzontale a destra del player |
 
 ## Rotte
 
@@ -134,16 +169,18 @@ I preferiti sono salvati nel browser con la chiave `spotifake-stato`.
 | `/`           | Home, dal logo e dalla voce "Home" |
 | `/search?q=…` | risultati della ricerca            |
 | `/preferiti`  | brani preferiti                    |
+| `/artista/:id` | pagina dell'artista, dal suo nome nelle card e dalla ricerca |
+| `/album/:id`  | pagina dell'album, dal suo titolo nelle card |
 | `*`           | pagina 404                         |
 
 ## Librerie esterne
 
-- [Redux Toolkit](https://redux-toolkit.js.org/) per store, slice e `createAsyncThunk`
+- [Redux Toolkit](https://redux-toolkit.js.org/) per store, slice, `createAsyncThunk` e RTK Query
 - [React Redux](https://react-redux.js.org/) per `Provider`, `useSelector` e `useDispatch`
-- [React Router](https://reactrouter.com/) per le rotte e la query `?q=`
+- [React Router](https://reactrouter.com/) per le rotte, i parametri `:nome` e `:id` e la query `?q=`
 - [React Bootstrap](https://react-bootstrap.github.io/) per griglia, bottoni, form, spinner e alert
 - [Bootstrap 5.3](https://getbootstrap.com/) per le classi utility
-- [React Icons](https://react-icons.github.io/react-icons/) con il set `fa` per casa, cuore, cestino, frecce e comandi del player
+- [React Icons](https://react-icons.github.io/react-icons/) con il set `fa` per casa, cuore, cestino, frecce, comandi del player, sole e luna
 
 ## API utilizzate
 
@@ -153,11 +190,23 @@ Indirizzo di base: `https://striveschool-api.herokuapp.com/api/deezer/`
 
 | Richiesta              | Restituisce                                              |
 | ---------------------- | -------------------------------------------------------- |
-| `/search?q={testo}`    | fino a 25 brani con artista, album, durata e anteprima   |
+| `/search?q={testo}&index={n}` | 25 brani alla volta con artista, album, durata e anteprima, `index` per i successivi |
+| `/album/{id}`          | dati dell'album con l'elenco completo dei brani          |
+| `/track/{id}`          | un brano con un link nuovo all'anteprima                 |
+| `/artist/{id}`         | nome, foto e numero di fan dell'artista                  |
+| `/artist/{id}/top?limit=50` | i 50 brani più popolari dell'artista                |
+| `/artist/{id}/albums?limit=50` | gli album dell'artista                           |
 
 L'API di Deezer non permette le richieste dirette dal browser (CORS), il proxy di Strive School invece sì:
 per questo l'app chiama solo il proxy, senza `.env` e senza proxy di Vite. Attenzione all'indirizzo,
 che va scritto con il trattino (`striveschool-api`): senza trattino il browser blocca la richiesta.
+
+## Limiti noti
+
+- Deezer dà solo le anteprime dei brani, lunghe 30 secondi, e il loro link scade dopo 15 minuti
+- Album e artisti della ricerca si ricavano dai brani trovati, perché il proxy non ha la ricerca per album o artista
+- Il proxy non ha i generi né gli artisti correlati: gli "Artisti simili" sono quelli che hanno collaborato ai brani più popolari dell'artista
+- Test e TypeScript non sono stati fatti
 
 ## Come avviarlo
 
@@ -172,6 +221,12 @@ npm install
 ```bash
 npm run dev
 ```
+
+## Pubblicazione
+
+Il sito è pubblicato su [Vercel](https://vercel.com/), collegato al repository GitHub: ogni push su `main` lo aggiorna.
+Il file `vercel.json` rimanda tutti gli indirizzi a `index.html`, così anche ricaricando `/preferiti` o `/artista/13`
+la pagina si apre invece di dare 404.
 
 ## Realizzato da
 

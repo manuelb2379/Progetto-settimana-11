@@ -1,8 +1,15 @@
 import { Row, Col, Spinner, Alert } from 'react-bootstrap';
 import SongCard from './SongCard';
 
-/* titolo della sezione, stato della richiesta e griglia delle card */
-const SongGrid = ({ titolo, brani, caricamento = false, errore = null, messaggioVuoto = 'Nessun brano da mostrare.' }) => {
+/* titolo della sezione, stato della richiesta e griglia delle card, children va sotto la griglia */
+const SongGrid = ({
+  titolo,
+  brani,
+  caricamento = false,
+  errore = null,
+  messaggioVuoto = 'Nessun brano da mostrare.',
+  children,
+}) => {
   return (
     <section className="mb-5">
       {titolo && <h2 className="fw-bold mb-3">{titolo}</h2>}
@@ -22,6 +29,8 @@ const SongGrid = ({ titolo, brani, caricamento = false, errore = null, messaggio
           ))}
         </Row>
       )}
+
+      {children}
     </section>
   );
 };

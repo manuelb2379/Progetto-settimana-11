@@ -1,16 +1,36 @@
 /* colori e misure */
 .app {
+  --accento: #14c9a0;
+  --larghezza-sidebar: 240px;
+  min-height: 100vh;
+  color: var(--testo);
+  background: linear-gradient(180deg, var(--sfondo-alto), var(--sfondo-basso)) fixed;
+}
+
+/* colori del tema scuro */
+.app.scuro {
   --sfondo-alto: #23324f;
   --sfondo-basso: #0b0f1a;
   --pannello: #000000;
   --testo: #ffffff;
   --testo-tenue: #a7b0c0;
   --carta: #ffffff0d;
-  --accento: #14c9a0;
-  --larghezza-sidebar: 240px;
-  min-height: 100vh;
-  color: var(--testo);
-  background: linear-gradient(180deg, var(--sfondo-alto), var(--sfondo-basso)) fixed;
+  --traccia: #ffffff33;
+}
+
+/* colori del tema chiaro */
+.app.chiaro {
+  --sfondo-alto: #dff5ef;
+  --sfondo-basso: #ffffff;
+  --pannello: #f1f3f6;
+  --testo: #10141f;
+  --testo-tenue: #5b6475;
+  --carta: #0000000a;
+  --traccia: #0000001f;
+}
+
+.testo-tenue {
+  color: var(--testo-tenue);
 }
 
 /* sidebar fissa a sinistra */
@@ -55,6 +75,24 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   text-decoration: none;
+  transition: color 0.2s;
+}
+
+.top-nav a:hover {
+  color: var(--accento);
+}
+
+/* cookie policy e privacy in fondo alla sidebar */
+.link-legale {
+  color: var(--testo-tenue);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.link-legale:hover {
+  color: var(--accento);
+  text-decoration: underline;
 }
 
 /* card dei brani */
@@ -64,7 +102,7 @@
   padding: 0.6rem;
   height: 100%;
   font-size: 0.75rem;
-  text-align: center;
+  text-align: left;
   transition: transform 0.2s;
 }
 
@@ -84,6 +122,7 @@
 
 .cella-carosello {
   flex: 0 0 200px;
+  min-width: 0; /* un titolo lungo non deve allargare la card */
   scroll-snap-align: start;
 }
 
@@ -114,6 +153,7 @@
 .copertina {
   display: block;
   width: 100%;
+  border-radius: 6px; /* uguale a quello della card */
   aspect-ratio: 1;
   object-fit: cover;
 }
@@ -163,9 +203,22 @@
 }
 
 .btn-cuore {
+  flex-shrink: 0;
   border: none;
   background: none;
   color: var(--testo);
+  font-size: 1.1rem;
+}
+
+/* nelle card il cuore ha un alone verde chiaro e trasparente */
+.card-brano .btn-cuore {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #5fe3c466;
   font-size: 0.95rem;
 }
 
@@ -191,6 +244,7 @@
 
   .barra-mobile {
     display: block;
+    position: static; /* sul telefono la barra scorre via con la pagina */
   }
 
   .contenuto {
@@ -210,7 +264,8 @@
   grid-template-columns: 1fr 2fr 1fr;
   align-items: center;
   gap: 1rem;
-  padding: 0.5rem 1.5rem;
+  min-height: 92px;
+  padding: 0.9rem 1.5rem;
   background-color: var(--pannello);
   border-top: 1px solid var(--carta);
 }
@@ -219,6 +274,11 @@
   border: none;
   background: none;
   color: var(--testo);
+  font-size: 1.1rem;
+}
+
+.btn-player:hover:not(:disabled) {
+  color: var(--accento);
 }
 
 .btn-player:disabled {
@@ -226,18 +286,73 @@
 }
 
 .btn-play {
-  width: 2.2rem;
-  height: 2.2rem;
+  width: 2.6rem;
+  height: 2.6rem;
   border-radius: 50%;
   background-color: var(--testo);
+  color: var(--pannello);
+}
+
+/* volume verticale, solo sotto i 936px */
+.volume-mobile {
+  display: none;
+  position: relative;
+}
+
+.popup-volume {
+  position: absolute;
+  bottom: calc(100% + 0.75rem);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 0.5rem;
+  border-radius: 8px;
+  background-color: var(--pannello);
+  border: 1px solid var(--traccia);
+  box-shadow: 0 8px 24px #00000066;
+}
+
+/* il range diventa verticale, con il massimo in alto */
+.range-verticale {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 1.5rem;
+  height: 120px;
+}
+
+.popup-volume .form-range::-webkit-slider-thumb {
+  background-color: var(--accento);
+}
+
+.popup-volume .form-range::-moz-range-thumb {
+  background-color: var(--accento);
+}
+
+.copertina-vuota {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 0.375rem;
+  background-color: #8a8f99;
+}
+
+.btn-player.btn-play:hover {
+  background-color: var(--accento);
   color: #0b0f1a;
+}
+
+.btn-player.attivo {
+  color: var(--accento);
 }
 
 .barra-avanzamento {
   flex: 1;
   height: 6px;
   border-radius: 3px;
-  background-color: #ffffff33;
+  background-color: var(--traccia);
   cursor: pointer;
 }
 
@@ -245,6 +360,29 @@
   height: 100%;
   border-radius: 3px;
   background-color: var(--accento);
+}
+
+/* volume con la percentuale sopra il cursore */
+.contenitore-volume {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.etichetta-volume {
+  position: absolute;
+  bottom: 100%;
+  margin-bottom: 0.3rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+  background-color: var(--accento);
+  color: #0b0f1a;
+  transform: translateX(-50%);
+  pointer-events: none;
 }
 
 .player-volume .form-range::-webkit-slider-thumb {
@@ -255,19 +393,200 @@
   background-color: var(--accento);
 }
 
+/* card di album e artisti nella ricerca */
+.card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.card-link:hover {
+  color: inherit;
+}
+
+.card-artista {
+  display: block;
+  height: 100%;
+  padding: 0.6rem;
+  text-align: center;
+  border-radius: 6px;
+  color: inherit;
+  text-decoration: none;
+  font-size: 0.75rem;
+  transition: background-color 0.2s;
+}
+
+.card-artista:hover {
+  color: inherit;
+  background-color: var(--carta);
+}
+
+.foto-card-artista {
+  display: block;
+  width: 85%;
+  margin: 0 auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 8px 24px #00000066;
+}
+
+/* lista dei brani nelle pagine artista e album */
+.lista-brani {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.riga-brano {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  transition: background-color 0.2s;
+}
+
+.riga-brano:hover {
+  background-color: var(--carta);
+}
+
+.btn-copertina-riga {
+  position: relative;
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+.btn-copertina-riga img {
+  display: block;
+  border-radius: 4px;
+}
+
+/* icona play sopra la copertina piccola, compare al passaggio del mouse sulla riga */
+.icona-riga {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  background-color: #00000099;
+  color: #ffffff;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.riga-brano:hover .icona-riga,
+.riga-brano.in-corso .icona-riga {
+  opacity: 1;
+}
+
+.btn-titolo-riga {
+  display: block;
+  max-width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--testo);
+  font-weight: 700;
+  text-align: left;
+}
+
+.riga-brano.in-corso .btn-titolo-riga {
+  color: var(--accento);
+}
+
+.link-riga {
+  color: var(--testo-tenue);
+  text-decoration: none;
+}
+
+.link-riga:hover {
+  color: var(--testo);
+  text-decoration: underline;
+}
+
+/* pagine artista e album con la loro immagine come sfondo trasparente che sfuma verso il basso */
+.pagina-sfondo {
+  position: relative;
+  overflow: hidden; /* lo sfondo non allunga la pagina */
+}
+
+/* foto e copertine sono quadrate: lo sfondo è largo quanto la pagina e alto uguale, così l'immagine si vede tutta */
+.pagina-sfondo::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  background: var(--sfondo-pagina) top center / 100% 100% no-repeat;
+  opacity: 0.3;
+  mask-image: linear-gradient(to bottom, #000 45%, transparent);
+  pointer-events: none;
+}
+
+.pagina-sfondo > * {
+  position: relative; /* il contenuto resta sopra lo sfondo */
+}
+
+.pagina-sfondo > :first-child {
+  padding: 1.5rem;
+}
+
+/* pagine artista e album */
+.foto-artista {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.copertina-album {
+  width: 180px;
+  height: 180px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+/* bottone sole e luna in alto a destra */
+.btn-tema {
+  width: 2.2rem;
+  height: 2.2rem;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--carta);
+  color: var(--testo);
+}
+
+.btn-tema:hover {
+  color: var(--accento);
+}
+
 /* spazio in fondo alle pagine per non finire sotto il player */
 .contenuto {
-  padding-bottom: 7rem;
+  padding-bottom: 8rem;
 }
 
 @media (max-width: 935.98px) {
   .player-bar {
     left: 0;
     grid-template-columns: 1fr 1.4fr;
-    padding: 0.5rem 1rem;
+    padding: 0.75rem 1rem;
   }
 
   .player-volume {
     display: none !important; /* serve !important per battere d-flex di bootstrap */
+  }
+
+  .volume-mobile {
+    display: block;
+  }
+
+  .comandi-player {
+    gap: 0.6rem !important; /* sei bottoni devono stare nella metà del telefono */
   }
 }

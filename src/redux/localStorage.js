@@ -1,6 +1,6 @@
 const CHIAVE = 'spotifake-stato';
 
-/* legge i preferiti salvati, undefined se non c'è niente o se il dato è rovinato */
+/* legge preferiti e recenti salvati, undefined se non c'è niente o se il dato è rovinato */
 export const loadState = () => {
   try {
     const salvato = localStorage.getItem(CHIAVE);
@@ -15,7 +15,7 @@ export const loadState = () => {
 /* salva solo la parte dello store che deve restare dopo il refresh */
 export const saveState = (state) => {
   try {
-    localStorage.setItem(CHIAVE, JSON.stringify({ liked: state.liked }));
+    localStorage.setItem(CHIAVE, JSON.stringify({ liked: state.liked, recent: state.recent }));
   } catch (errore) {
     console.error('stato non salvato', errore);
   }

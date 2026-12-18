@@ -36,7 +36,15 @@ const Sidebar = () => {
         <Button variant="outline-secondary" className="rounded-pill fw-bold">
           Login
         </Button>
-        <p className="small text-center mt-2 mb-0">Cookie Policy | Privacy</p>
+        <p className="small text-center mt-2 mb-0">
+          <a href="#" className="link-legale" onClick={(e) => e.preventDefault()}>
+            Cookie Policy
+          </a>
+          {' | '}
+          <a href="#" className="link-legale" onClick={(e) => e.preventDefault()}>
+            Privacy
+          </a>
+        </p>
       </div>
     </aside>
   );
