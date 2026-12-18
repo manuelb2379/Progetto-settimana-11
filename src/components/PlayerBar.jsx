@@ -102,28 +102,29 @@ const PlayerBar = () => {
         onEnded={gestisciFine}
       />
 
-      {/* brano in corso */}
-      <div className="d-flex align-items-center gap-2 overflow-hidden">
+      {/* copertina del brano, o quadrato grigio se non c'è */}
+      <div className="player-copertina">
         {brano ? (
-          <img src={brano.album.cover_small} alt="" width="56" height="56" className="rounded" />
+          <img src={brano.album.cover_small} alt="" width="56" height="56" className="rounded d-block" />
         ) : (
           <div className="copertina-vuota" />
         )}
-        <div className="overflow-hidden">
-          {/* senza brano la scritta va a capo, così si legge anche sul telefono */}
-          <p className={`mb-0 fw-bold ${brano ? 'text-truncate' : 'small'}`}>
-            {brano?.title ?? 'Seleziona un brano da riprodurre'}
+      </div>
+
+      {/* titolo e artista, sul telefono vanno sotto la copertina e i comandi */}
+      <div className="player-testo">
+        <p className={`mb-0 fw-bold ${brano ? 'text-truncate' : 'small'}`}>
+          {brano?.title ?? 'Seleziona un brano da riprodurre'}
+        </p>
+        {brano && (
+          <p className="mb-0 small text-truncate" style={{ color: 'var(--testo-tenue)' }}>
+            {brano.artist.name}
           </p>
-          {brano && (
-            <p className="mb-0 small text-truncate" style={{ color: 'var(--testo-tenue)' }}>
-              {brano.artist.name}
-            </p>
-          )}
-        </div>
+        )}
       </div>
 
       {/* comandi e avanzamento */}
-      <div>
+      <div className="player-comandi">
         <div className="comandi-player d-flex justify-content-center align-items-center gap-3 mb-1">
           <button
             type="button"
@@ -168,7 +169,9 @@ const PlayerBar = () => {
             {volumeAperto && (
               <div className="popup-volume">
                 <span className="small fw-bold">{percentualeVolume}%</span>
-                <Form.Range
+                {/* range normale del browser e non quello di bootstrap, che in verticale sposta il pallino di lato */}
+                <input
+                  type="range"
                   className="range-verticale"
                   min={0}
                   max={1}

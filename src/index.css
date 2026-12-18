@@ -261,13 +261,32 @@
   bottom: 0;
   z-index: 20;
   display: grid;
-  grid-template-columns: 1fr 2fr 1fr;
+  grid-template-columns: auto minmax(0, 1fr) 2fr 1fr;
+  grid-template-areas: 'copertina testo comandi volume';
   align-items: center;
   gap: 1rem;
   min-height: 92px;
   padding: 0.9rem 1.5rem;
   background-color: var(--pannello);
   border-top: 1px solid var(--carta);
+}
+
+/* ogni parte del player nella sua zona della griglia */
+.player-copertina {
+  grid-area: copertina;
+}
+
+.player-testo {
+  grid-area: testo;
+  min-width: 0; /* serve ai puntini dei titoli lunghi */
+}
+
+.player-comandi {
+  grid-area: comandi;
+}
+
+.player-volume {
+  grid-area: volume;
 }
 
 .btn-player {
@@ -321,14 +340,7 @@
   direction: rtl;
   width: 1.5rem;
   height: 120px;
-}
-
-.popup-volume .form-range::-webkit-slider-thumb {
-  background-color: var(--accento);
-}
-
-.popup-volume .form-range::-moz-range-thumb {
-  background-color: var(--accento);
+  accent-color: var(--accento);
 }
 
 .copertina-vuota {
@@ -572,9 +584,14 @@
 }
 
 @media (max-width: 935.98px) {
+  /* sul telefono copertina e comandi in alto, titolo sotto a sinistra */
   .player-bar {
     left: 0;
-    grid-template-columns: 1fr 1.4fr;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'copertina comandi'
+      'testo testo';
+    row-gap: 0.4rem;
     padding: 0.75rem 1rem;
   }
 
