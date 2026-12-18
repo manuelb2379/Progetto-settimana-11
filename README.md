@@ -1,16 +1,163 @@
-# React + Vite
+# Spotifake
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+![React](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=white&labelColor=555)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white&labelColor=555)
+![Redux Toolkit](https://img.shields.io/badge/Redux%20Toolkit-764ABC?logo=redux&logoColor=white&labelColor=555)
+![React Redux](https://img.shields.io/badge/React%20Redux-764ABC?logo=redux&logoColor=white&labelColor=555)
+![React Router](https://img.shields.io/badge/React%20Router-CA4245?logo=reactrouter&logoColor=white&labelColor=555)
+![React Bootstrap](https://img.shields.io/badge/React%20Bootstrap-41E0FD?logo=reactbootstrap&logoColor=white&labelColor=555)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?logo=bootstrap&logoColor=white&labelColor=555)
+![React Icons](https://img.shields.io/badge/React%20Icons-E91E63?labelColor=555)
+![Deezer](https://img.shields.io/badge/Deezer-API-A238FF?labelColor=555)
 
-Currently, two official plugins are available:
+App musicale in stile Spotify realizzata in React, con lo stato gestito da Redux. I brani arrivano dall'API di Deezer:
+si cercano brani, si ordinano i risultati e si salvano i preferiti, che restano dopo il refresh.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Funzionalità
 
-## React Compiler
+Legenda: ✅ fatto · ❌ non fatto
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Versione base
 
-## Expanding the Oxlint configuration
+- ✅ Rotte con un `Layout` comune e `<Outlet />`
+- ✅ Il form di ricerca porta su `/search?q=`
+- ✅ `SearchResults` legge `q` con `useSearchParams` e avvia `searchSongs`
+- ✅ `likedSlice` salva il brano intero e la pagina Preferiti lo mostra
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+### Versione intermedia
+
+- ✅ Persistenza in `localStorage`: `loadState` in `preloadedState` e `saveState` in `store.subscribe`
+- ✅ Badge con il numero di preferiti nella sidebar
+- ✅ Ordinamento dei risultati per rilevanza, titolo o durata
+- ✅ Pagina 404
+
+### Versione avanzata
+
+- ❌ Coda del player con Precedente/Successivo e passaggio automatico al brano dopo
+- ❌ "Ascoltati di recente" con `extraReducers`
+- ❌ Pagina Artista con RTK Query
+- ❌ Almeno 3 test
+
+### Extra
+
+- ❌ Riproduzione casuale
+- ❌ Pagina Album
+- ❌ Tema chiaro/scuro con Context
+- ❌ Conversione a TypeScript
+
+### Scelte di sviluppo
+
+- ✅ Solo componenti a funzione con gli hook, niente classi
+- ✅ `BrowserRouter` e `Provider` in `main.jsx`, `Routes` e `Route` in `App.jsx`
+- ✅ Un solo file CSS, il resto con React Bootstrap e le classi utility
+- ✅ Una slice per ogni parte dello stato: home, ricerca, preferiti
+- ✅ Fetch con `createAsyncThunk`, selettori scritti accanto alle slice
+- ✅ Numero dei preferiti e durata totale calcolati dallo stato, non salvati
+
+### Aggiunte personali (non richieste dalla traccia)
+
+- ✅ Home con tre sezioni: Rock Classics, Pop Culture e Hip Hop, con un solo thunk per tutte
+- ✅ Caroselli orizzontali nella Home con le frecce ‹ ›, con tutti i brani restituiti dall'API
+- ✅ Bottone "GO" disattivato sotto i 3 caratteri
+- ✅ Preferiti con numero dei brani e durata totale
+- ✅ "Svuota" con richiesta di conferma, e il preferito più recente compare per primo
+- ✅ Nome e logo inventati: Spotifake, con un cerchio turchese e barre da equalizzatore a forma di "V"
+- ✅ Voci in alto (Trending, Podcast…) e bottoni Sign Up/Login solo grafici
+- ✅ Card che si sollevano al passaggio del mouse
+
+## Struttura del progetto
+
+```
+src/
+├── api/
+│ └── deezer.js → indirizzo dell'API e funzione cercaBrani
+├── assets/
+│ └── logo.png → immagine del logo
+├── components/
+│ ├── FormRicerca.jsx → input controllato, porta su /search?q=
+│ ├── Layout.jsx → sidebar, voci in alto e Outlet
+│ ├── Logo.jsx → immagine e scritta Spotifake
+│ ├── Sidebar.jsx → logo, menu col badge, ricerca, Sign Up e Login
+│ ├── SongCard.jsx → copertina, brano, artista, album e cuore
+│ ├── SongCarousel.jsx → titolo, frecce e riga dei brani che scorre in orizzontale
+│ ├── SongGrid.jsx → titolo, spinner, errore e griglia delle card di ricerca e preferiti
+│ └── TopNav.jsx → voci solo grafiche in alto
+├── pages/
+│ ├── Home.jsx → tre caroselli di brani
+│ ├── NotFound.jsx → pagina 404
+│ ├── Preferiti.jsx → riepilogo, svuota e griglia
+│ └── SearchResults.jsx → ricerca e ordinamento
+├── redux/
+│ ├── homeSlice.js → createAsyncThunk delle sezioni della home
+│ ├── likedSlice.js → preferiti e selettori
+│ ├── localStorage.js → loadState e saveState
+│ ├── searchSlice.js → createAsyncThunk searchSongs
+│ └── store.js → configureStore, preloadedState e subscribe
+├── utils/
+│ └── formato.js → formatTime e durata totale
+├── App.jsx → rotte annidate nel Layout
+├── index.css → colori e regole personalizzate
+└── main.jsx → Provider, BrowserRouter e import di Bootstrap e CSS
+```
+
+## Lo stato con Redux
+
+| Slice    | Contenuto                                      | Salvata | Chi la modifica                 |
+| -------- | ---------------------------------------------- | ------- | ------------------------------- |
+| `home`   | brani, caricamento ed errore delle tre sezioni | no      | `caricaSezione`                 |
+| `search` | risultati, caricamento ed errore della ricerca | no      | `searchSongs`                   |
+| `liked`  | brani preferiti interi                         | sì      | `toggleLike`, `svuotaPreferiti` |
+
+I preferiti sono salvati nel browser con la chiave `spotifake-stato`.
+
+## Rotte
+
+| Indirizzo     | Pagina                             |
+| ------------- | ---------------------------------- |
+| `/`           | Home, dal logo e dalla voce "Home" |
+| `/search?q=…` | risultati della ricerca            |
+| `/preferiti`  | brani preferiti                    |
+| `*`           | pagina 404                         |
+
+## Librerie esterne
+
+- [Redux Toolkit](https://redux-toolkit.js.org/) per store, slice e `createAsyncThunk`
+- [React Redux](https://react-redux.js.org/) per `Provider`, `useSelector` e `useDispatch`
+- [React Router](https://reactrouter.com/) per le rotte e la query `?q=`
+- [React Bootstrap](https://react-bootstrap.github.io/) per griglia, bottoni, form, spinner e alert
+- [Bootstrap 5.3](https://getbootstrap.com/) per le classi utility
+- [React Icons](https://react-icons.github.io/react-icons/) con il set `fa` per casa, cuore, cestino e frecce
+
+## API utilizzate
+
+**[Deezer](https://developers.deezer.com/api)** tramite il proxy di Strive School, senza chiave
+
+Indirizzo di base: `https://striveschool-api.herokuapp.com/api/deezer/`
+
+| Richiesta              | Restituisce                                              |
+| ---------------------- | -------------------------------------------------------- |
+| `/search?q={testo}`    | fino a 25 brani con artista, album, durata e anteprima   |
+
+L'API di Deezer non permette le richieste dirette dal browser (CORS), il proxy di Strive School invece sì:
+per questo l'app chiama solo il proxy, senza `.env` e senza proxy di Vite. Attenzione all'indirizzo,
+che va scritto con il trattino (`striveschool-api`): senza trattino il browser blocca la richiesta.
+
+## Come avviarlo
+
+1. Installare le dipendenze:
+
+```bash
+npm install
+```
+
+2. Avviare il server di sviluppo:
+
+```bash
+npm run dev
+```
+
+## Realizzato da
+
+| Persona           | Ruolo                          |
+| ----------------- | ------------------------------ |
+| Manuel Burgalassi | README, React, Redux, JSX, CSS |
