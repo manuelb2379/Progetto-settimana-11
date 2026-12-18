@@ -58,7 +58,6 @@ Legenda: ✅ fatto · ❌ non fatto
 
 - ✅ Home con tre sezioni: Rock Classics, Pop Culture e Hip Hop, con un solo thunk per tutte
 - ✅ Caroselli orizzontali nella Home con le frecce ‹ ›, con tutti i brani restituiti dall'API
-- ✅ Filtri della ricerca per brano, artista e album, applicati ai risultati già scaricati
 - ✅ Bottone "GO" disattivato sotto i 3 caratteri
 - ✅ Preferiti con numero dei brani e durata totale
 - ✅ "Svuota" con richiesta di conferma, e il preferito più recente compare per primo
@@ -87,7 +86,7 @@ src/
 │ ├── Home.jsx → tre caroselli di brani
 │ ├── NotFound.jsx → pagina 404
 │ ├── Preferiti.jsx → riepilogo, svuota e griglia
-│ └── SearchResults.jsx → ricerca, filtri e ordinamento
+│ └── SearchResults.jsx → ricerca e ordinamento
 ├── redux/
 │ ├── homeSlice.js → createAsyncThunk delle sezioni della home
 │ ├── likedSlice.js → preferiti e selettori
