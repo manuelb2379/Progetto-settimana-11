@@ -9,10 +9,14 @@
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?logo=bootstrap&logoColor=white&labelColor=555)
 ![React Icons](https://img.shields.io/badge/React%20Icons-E91E63?labelColor=555)
 ![Deezer](https://img.shields.io/badge/Deezer-API-A238FF?labelColor=555)
+![Vitest](https://img.shields.io/badge/Vitest-6E9F18?logo=vitest&logoColor=white&labelColor=555)
+![Vercel](https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white&labelColor=555)
 
 App musicale in stile Spotify realizzata in React, con lo stato gestito da Redux. I brani arrivano dall'API di Deezer:
 si cercano brani, si ascoltano le anteprime con un player che gestisce la coda, si salvano i preferiti
 e si aprono le pagine di artisti e album. Preferiti, ascoltati di recente e tema restano dopo il refresh.
+
+**Sito online:** [progetto-settimana-11.vercel.app](https://progetto-settimana-11.vercel.app)
 
 ## Funzionalità
 
@@ -50,7 +54,7 @@ Legenda: ✅ fatto · ❌ non fatto
 
 - ✅ Solo componenti a funzione con gli hook, niente classi
 - ✅ `BrowserRouter` e `Provider` in `main.jsx`, `Routes` e `Route` in `App.jsx`
-- ✅ Un solo file CSS, il resto con React Bootstrap e le classi utility
+- ✅ Grafica con React Bootstrap e le classi utility, CSS personale solo dove serve
 - ✅ Una slice per ogni parte dello stato: home, ricerca, preferiti, player e ascoltati di recente
 - ✅ Fetch con `createAsyncThunk` per home e ricerca, RTK Query per le pagine Artista e Album, selettori scritti accanto alle slice
 - ✅ Numero dei preferiti e durata totale calcolati dallo stato, non salvati
@@ -64,7 +68,9 @@ Legenda: ✅ fatto · ❌ non fatto
 
 - ✅ Home con tre generi: Rock Classics, Pop Culture e Hip Hop, ognuno con i 25 brani più popolari (`rank`) di tre artisti del genere, con un solo thunk per tutte
 - ✅ Caroselli orizzontali nella Home con le frecce ‹ ›
-- ✅ Responsive: sotto i 936px la sidebar lascia il posto a una barra in alto con logo, menu e ricerca
+- ✅ Responsive: sotto i 936px la sidebar lascia il posto a una barra in alto con logo, menu e ricerca, che scorre via con la pagina
+- ✅ Player responsive: sul telefono copertina, comandi e volume verticale stanno in alto e il titolo sotto; il player a tutto schermo entra nello schermo senza barra di scorrimento
+- ✅ Sul telefono ripeti e casuale si spengono subito al secondo tocco (gli effetti del passaggio del mouse valgono solo dove c'è un mouse)
 - ✅ Bottone "GO" disattivato sotto i 3 caratteri
 - ✅ Preferiti con numero dei brani e durata totale
 - ✅ "Svuota" con richiesta di conferma, e il preferito più recente compare per primo
@@ -78,13 +84,15 @@ Legenda: ✅ fatto · ❌ non fatto
 - ✅ In fondo alla pagina Artista un carosello di artisti simili, in fondo alla pagina Album gli altri album dello stesso artista
 - ✅ Player in basso sempre visibile, con play/pausa, barra di avanzamento con il pallino da trascinare (anche col dito e con le frecce della tastiera), durata del brano e volume con muto
 - ✅ Logo di Spotifake come favicon
+- ✅ Sito pubblicato su Vercel, che si aggiorna a ogni push
 - ✅ Click sulla copertina per ascoltare l'anteprima, il brano in corso ha il bordo turchese
 - ✅ La coda è la sezione o la lista da cui parte il brano, e nei Preferiti c'è "Riproduci tutti"
 - ✅ Ripeti il brano in corso, oltre alla riproduzione casuale
 - ✅ La casuale non ripete un brano finché non sono passati tutti: poi il player si ferma, e ⏮ torna al brano ascoltato prima
 - ✅ Volume fluido e colorato di verde fino al livello scelto, con la percentuale sopra il cursore mentre lo si trascina, e sul telefono un volume verticale che si apre dal player
 - ✅ Toccando copertina o titolo nel player si apre il player a tutto schermo, con copertina grande e gli stessi comandi; sul telefono si chiude con la freccia, con il tasto indietro o trascinando la copertina verso il basso
-- ✅ Nome dell'artista e titolo dell'album nelle card portano alle loro pagine, con un bottone "Riproduci"
+- ✅ Il nome dell'artista nelle card e nelle liste porta alla sua pagina, il titolo dell'album nella ricerca e nelle liste porta alla sua; nelle due pagine c'è un bottone "Riproduci"
+- ✅ Nella pagina Artista ci sono foto, numero dei fan, brani più popolari e durata totale
 - ✅ Bottone del tema sempre visibile in alto a destra, anche sul telefono
 - ✅ "Ascoltati di recente" registra ogni brano che passa dal player: click, ⏭ ⏮, passaggio automatico e casuale
 - ✅ Le anteprime scadute dei brani salvati (preferiti e recenti) vengono richieste di nuovo prima di suonarle
@@ -151,7 +159,7 @@ src/
 | `liked`  | brani preferiti interi                         | sì      | `toggleLike`, `svuotaPreferiti` |
 | `player` | coda, brano in corso, play/pausa, ripeti, casuale e brani già suonati | no  | `playQueue`, `playPausa`, `avanti`, `indietro`, `toggleRipeti`, `toggleCasuale` |
 | `recent` | ultimi 8 brani passati dal player, senza doppioni | sì    | `branoAscoltato` (con `extraReducers`) |
-| `deezerApi` | cache di RTK Query per artisti e album      | no      | `getArtista`, `getTopArtista`, `getAlbumArtista`, `getBrano`, `getAlbum` |
+| `deezerApi` | cache di RTK Query per artisti, album e singoli brani | no      | `getArtista`, `getTopArtista`, `getAlbumArtista`, `getBrano`, `getAlbum` |
 
 ## Dati salvati nel browser
 
@@ -168,6 +176,12 @@ src/
 | da 768 a 935px  | barra mobile in alto che scorre con la pagina e voci in alto, card dei caroselli da 200px, volume verticale nel player |
 | da 936px in su  | sidebar fissa a sinistra, barra mobile nascosta, volume orizzontale a destra del player |
 
+> **Nota sulla modalità mobile:** è pensata per essere provata su un telefono vero. Funziona anche restringendo
+> la finestra del browser o con la vista dispositivi dei DevTools, ma alcune cose (il tocco sui bottoni, il
+> trascinamento col dito, il tasto indietro, l'altezza dello schermo con la barra del browser) si comportano
+> davvero solo sul telefono. Se qualcosa non torna, conviene controllare sul telefono aprendo il
+> [sito pubblicato](https://progetto-settimana-11.vercel.app).
+
 ## Rotte
 
 | Indirizzo     | Pagina                             |
@@ -176,7 +190,7 @@ src/
 | `/search?q=…` | risultati della ricerca            |
 | `/preferiti`  | brani preferiti                    |
 | `/artista/:id` | pagina dell'artista, dal suo nome nelle card e dalla ricerca |
-| `/album/:id`  | pagina dell'album, dal suo titolo nelle card |
+| `/album/:id`  | pagina dell'album, dalla ricerca, dalle liste e dagli altri album dell'artista |
 | `*`           | pagina 404                         |
 
 ## Librerie esterne
@@ -247,7 +261,10 @@ npm test
 
 ## Pubblicazione
 
-Il sito è pubblicato su [Vercel](https://vercel.com/), collegato al repository GitHub: ogni push su `main` lo aggiorna.
+Il sito è online su **[https://progetto-settimana-11.vercel.app](https://progetto-settimana-11.vercel.app)**:
+è l'indirizzo da aprire sul telefono per provare la modalità mobile.
+
+È pubblicato su [Vercel](https://vercel.com/), collegato al repository GitHub: ogni push su `main` lo aggiorna.
 Il file `vercel.json` rimanda tutti gli indirizzi a `index.html`, così anche ricaricando `/preferiti` o `/artista/13`
 la pagina si apre invece di dare 404.
 
