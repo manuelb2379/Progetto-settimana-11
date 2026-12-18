@@ -37,7 +37,7 @@ Legenda: ✅ fatto · ❌ non fatto
 - ✅ Coda del player con Precedente/Successivo e passaggio automatico al brano dopo
 - ✅ "Ascoltati di recente" con `extraReducers`
 - ✅ Pagina Artista con RTK Query
-- ❌ Almeno 3 test
+- ✅ Almeno 3 test: 13 test in 5 file con Vitest e Testing Library
 
 ### Extra
 
@@ -76,7 +76,7 @@ Legenda: ✅ fatto · ❌ non fatto
 - ✅ Pagine Artista e Album con una lista dei brani: titolo, album o artista sotto, durata e cuore dei preferiti
 - ✅ Nelle pagine Artista e Album la foto o la copertina fa anche da sfondo trasparente, intera, che sfuma verso il basso
 - ✅ In fondo alla pagina Artista un carosello di artisti simili, in fondo alla pagina Album gli altri album dello stesso artista
-- ✅ Player in basso sempre visibile, con play/pausa, barra di avanzamento cliccabile, durata del brano e volume con muto
+- ✅ Player in basso sempre visibile, con play/pausa, barra di avanzamento con il pallino da trascinare (anche col dito e con le frecce della tastiera), durata del brano e volume con muto
 - ✅ Logo di Spotifake come favicon
 - ✅ Click sulla copertina per ascoltare l'anteprima, il brano in corso ha il bordo turchese
 - ✅ La coda è la sezione o la lista da cui parte il brano, e nei Preferiti c'è "Riproduci tutti"
@@ -104,13 +104,13 @@ src/
 │ ├── ArtistCard/ → ArtistCard.jsx e .css: card rotonda di un artista nei risultati della ricerca
 │ ├── BarraMobile/ → BarraMobile.jsx e .css: logo, menu col badge e ricerca sugli schermi stretti
 │ ├── Carosello/ → Carosello.jsx e .css: titolo, frecce e riga che scorre in orizzontale
-│ ├── FormRicerca/ → FormRicerca.jsx: input controllato, porta su /search?q=
+│ ├── FormRicerca/ → FormRicerca.jsx e .test.jsx: input controllato, porta su /search?q=, test del bottone attivo da 3 caratteri
 │ ├── Layout/ → Layout.jsx e .css: sidebar, barra mobile, voci in alto, Outlet e player
 │ ├── ListaBrani/ → ListaBrani.jsx e .css: lista dei brani delle pagine artista e album
 │ ├── Logo/ → Logo.jsx: immagine e scritta Spotifake
 │ ├── PlayerBar/ → PlayerBar.jsx e .css: audio, comandi, avanzamento, durata e volume del player
 │ ├── Sidebar/ → Sidebar.jsx e .css: logo, menu col badge, ricerca, Sign Up e Login
-│ ├── SongCard/ → SongCard.jsx e .css: copertina cliccabile, brano, link all'artista e cuore
+│ ├── SongCard/ → SongCard.jsx, .css e .test.jsx: copertina cliccabile, brano, link all'artista e cuore, con i test di link, cuore e play
 │ ├── SongCarousel/ → SongCarousel.jsx: carosello dei brani della home con spinner ed errore
 │ ├── SongGrid/ → SongGrid.jsx: titolo, spinner, errore e griglia delle card di ricerca e preferiti
 │ └── TopNav/ → TopNav.jsx e .css: voci solo grafiche in alto e bottone del tema
@@ -127,14 +127,18 @@ src/
 │ ├── likedSlice.js → preferiti e selettori
 │ ├── localStorage.js → loadState e saveState di preferiti e recenti
 │ ├── playerSlice.js → coda, brano in corso, play e pausa, avanti e indietro, ripeti e casuale
+│ ├── playerSlice.test.js → fine della coda, casuale senza ripetizioni e indietro con la casuale
 │ ├── recentSlice.js → ascoltati di recente con extraReducers su branoAscoltato
+│ ├── recentSlice.test.js → nessun doppione e al massimo 8 brani
 │ ├── searchSlice.js → createAsyncThunk searchSongs e caricaAltriBrani
 │ └── store.js → configureStore, middleware di RTK Query, preloadedState e subscribe
 ├── utils/
-│ └── formato.js → formatTime e durata totale
+│ ├── formato.js → formatTime e durata totale
+│ └── formato.test.js → test di formatTime e durataTotale
 ├── App.jsx → rotte annidate nel Layout
 ├── index.css → stili generali: colori, temi e classi usate da più componenti
-└── main.jsx → Provider, TemaProvider, BrowserRouter e import di Bootstrap e CSS
+├── main.jsx → Provider, TemaProvider, BrowserRouter e import di Bootstrap e CSS
+└── setupTests.js → aggiunge i controlli di jest-dom a tutti i test
 ```
 
 ## Lo stato con Redux
@@ -207,7 +211,7 @@ che va scritto con il trattino (`striveschool-api`): senza trattino il browser b
 - Deezer dà solo le anteprime dei brani, lunghe 30 secondi, e il loro link scade dopo 15 minuti
 - Album e artisti della ricerca si ricavano dai brani trovati, perché il proxy non ha la ricerca per album o artista
 - Il proxy non ha i generi né gli artisti correlati: gli "Artisti simili" sono quelli che hanno collaborato ai brani più popolari dell'artista
-- Test e TypeScript non sono stati fatti
+- TypeScript non è stato fatto
 
 ## Come avviarlo
 
@@ -222,6 +226,22 @@ npm install
 ```bash
 npm run dev
 ```
+
+3. Avviare i test (Vitest resta in ascolto e li ripete a ogni salvataggio):
+
+```bash
+npm test
+```
+
+## Test
+
+| File | Cosa controlla |
+| --- | --- |
+| `utils/formato.test.js` | minuti e secondi, durata totale in minuti e ore |
+| `redux/playerSlice.test.js` | a fine coda il player si ferma, la casuale non ripete i brani, indietro torna al brano ascoltato prima |
+| `redux/recentSlice.test.js` | ascoltati di recente senza doppioni e al massimo 8 |
+| `components/SongCard/SongCard.test.jsx` | titolo e link all'artista, il cuore aggiunge e toglie dai preferiti, la copertina fa partire il player |
+| `components/FormRicerca/FormRicerca.test.jsx` | il bottone GO si attiva solo con almeno 3 caratteri |
 
 ## Pubblicazione
 

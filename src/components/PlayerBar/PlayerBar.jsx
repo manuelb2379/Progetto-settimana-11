@@ -38,6 +38,8 @@ const PlayerBar = () => {
   const [muto, setMuto] = useState(false);
   const [trascinando, setTrascinando] = useState(false);
   const [volumeAperto, setVolumeAperto] = useState(false); // volume verticale del telefono
+  const [trascinaBarra, setTrascinaBarra] = useState(false);
+  const [puntoBarra, setPuntoBarra] = useState(0); // da 0 a 1, dove si trova il pallino mentre lo si trascina
 
   // i brani salvati (preferiti e recenti) hanno spesso l'anteprima scaduta: in quel caso se ne chiede una nuova
   const scaduta = anteprimaScaduta(brano?.preview);
@@ -66,12 +68,38 @@ const PlayerBar = () => {
     audio.current.muted = muto;
   }, [volume, muto, brano]);
 
-  /* click sulla barra: salta al punto cliccato */
-  const cambiaPunto = (e) => {
-    if (!brano || !durata) return;
+  /* posizione del mouse o del dito sulla barra, tra 0 e 1 anche se si esce dai bordi */
+  const puntoDa = (e) => {
     const barra = e.currentTarget.getBoundingClientRect();
-    const percentuale = (e.clientX - barra.left) / barra.width;
-    audio.current.currentTime = percentuale * durata;
+    return Math.min(Math.max((e.clientX - barra.left) / barra.width, 0), 1);
+  };
+
+  /* si preme sulla barra: il pallino va lì e lo si può trascinare */
+  const iniziaTrascinamento = (e) => {
+    if (!brano || !durata) return;
+    e.currentTarget.setPointerCapture(e.pointerId); // la barra continua a ricevere il movimento anche fuori dai suoi bordi
+    setTrascinaBarra(true);
+    setPuntoBarra(puntoDa(e));
+  };
+
+  const trascina = (e) => {
+    if (trascinaBarra) setPuntoBarra(puntoDa(e));
+  };
+
+  /* si lascia: il brano salta al punto scelto */
+  const fineTrascinamento = (e) => {
+    if (!trascinaBarra) return;
+    const nuovoTempo = puntoDa(e) * durata;
+    audio.current.currentTime = nuovoTempo;
+    setTempo(nuovoTempo);
+    setTrascinaBarra(false);
+  };
+
+  /* con le frecce della tastiera si va avanti e indietro di 5 secondi */
+  const tastiBarra = (e) => {
+    if (!brano || !durata) return;
+    if (e.key === 'ArrowRight') audio.current.currentTime = Math.min(tempo + 5, durata);
+    if (e.key === 'ArrowLeft') audio.current.currentTime = Math.max(tempo - 5, 0);
   };
 
   /* fine del brano: con ripeti ricomincia, altrimenti passa al prossimo */
@@ -84,7 +112,9 @@ const PlayerBar = () => {
     }
   };
 
-  const avanzamento = durata > 0 ? (tempo / durata) * 100 : 0;
+  // mentre si trascina conta il pallino, altrimenti il tempo dell'audio
+  const tempoMostrato = trascinaBarra ? puntoBarra * durata : tempo;
+  const avanzamento = durata > 0 ? (tempoMostrato / durata) * 100 : 0;
   const percentualeVolume = Math.round(volume * 100);
 
   /* stesso cambio di volume per il cursore orizzontale e per quello verticale */
@@ -157,9 +187,26 @@ const PlayerBar = () => {
         </div>
 
         <div className="d-flex align-items-center gap-2 small">
-          <span>{formatTime(tempo)}</span>
-          <div className="barra-avanzamento" onClick={cambiaPunto}>
-            <div className="barra-piena" style={{ width: `${avanzamento}%` }} />
+          <span>{formatTime(tempoMostrato)}</span>
+          <div
+            className={`barra-avanzamento ${trascinaBarra ? 'trascinando' : ''}`}
+            role="slider"
+            tabIndex={brano ? 0 : -1}
+            aria-label="Avanzamento del brano"
+            aria-valuemin={0}
+            aria-valuemax={Math.round(durata)}
+            aria-valuenow={Math.round(tempoMostrato)}
+            aria-valuetext={formatTime(tempoMostrato)}
+            onPointerDown={iniziaTrascinamento}
+            onPointerMove={trascina}
+            onPointerUp={fineTrascinamento}
+            onPointerCancel={() => setTrascinaBarra(false)}
+            onKeyDown={tastiBarra}
+          >
+            <div className="traccia-barra">
+              <div className="barra-piena" style={{ width: `${avanzamento}%` }} />
+            </div>
+            {brano && <span className="pallino-barra" style={{ left: `${avanzamento}%` }} />}
           </div>
           <span>{formatTime(brano?.duration)}</span>
         </div>
