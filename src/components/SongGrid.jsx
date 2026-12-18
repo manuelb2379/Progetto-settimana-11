@@ -15,9 +15,9 @@ const SongGrid = ({ titolo, brani, caricamento = false, errore = null, messaggio
 
       {!caricamento && !errore && brani.length > 0 && (
         <Row xs={2} md={4} xl={5} xxl={6} className="g-3">
-          {brani.map((brano) => (
+          {brani.map((brano, i) => (
             <Col key={brano.id}>
-              <SongCard brano={brano} />
+              <SongCard brano={brano} lista={brani} indice={i} />
             </Col>
           ))}
         </Row>

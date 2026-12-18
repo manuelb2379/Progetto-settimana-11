@@ -33,7 +33,7 @@ Legenda: ✅ fatto · ❌ non fatto
 
 ### Versione avanzata
 
-- ❌ Coda del player con Precedente/Successivo e passaggio automatico al brano dopo
+- ✅ Coda del player con Precedente/Successivo e passaggio automatico al brano dopo
 - ❌ "Ascoltati di recente" con `extraReducers`
 - ❌ Pagina Artista con RTK Query
 - ❌ Almeno 3 test
@@ -66,6 +66,9 @@ Legenda: ✅ fatto · ❌ non fatto
 - ✅ Nome e logo inventati: Spotifake, con un cerchio turchese e barre da equalizzatore a forma di "V"
 - ✅ Voci in alto (Trending, Podcast…) e bottoni Sign Up/Login solo grafici
 - ✅ Card che si sollevano al passaggio del mouse
+- ✅ Player in basso con play/pausa, barra di avanzamento cliccabile e volume con muto
+- ✅ Click sulla copertina per ascoltare l'anteprima, il brano in corso ha il bordo turchese
+- ✅ La coda è la sezione o la lista da cui parte il brano, e nei Preferiti c'è "Riproduci tutti"
 
 ## Struttura del progetto
 
@@ -80,20 +83,22 @@ src/
 │ ├── FormRicerca.jsx → input controllato, porta su /search?q=
 │ ├── Layout.jsx → sidebar, barra mobile, voci in alto e Outlet
 │ ├── Logo.jsx → immagine e scritta Spotifake
+│ ├── PlayerBar.jsx → audio, comandi, avanzamento e volume del player
 │ ├── Sidebar.jsx → logo, menu col badge, ricerca, Sign Up e Login
-│ ├── SongCard.jsx → copertina, brano, artista, album e cuore
+│ ├── SongCard.jsx → copertina cliccabile, brano, artista, album e cuore
 │ ├── SongCarousel.jsx → titolo, frecce e riga dei brani che scorre in orizzontale
 │ ├── SongGrid.jsx → titolo, spinner, errore e griglia delle card di ricerca e preferiti
 │ └── TopNav.jsx → voci solo grafiche in alto
 ├── pages/
 │ ├── Home.jsx → tre caroselli di brani
 │ ├── NotFound.jsx → pagina 404
-│ ├── Preferiti.jsx → riepilogo, svuota e griglia
+│ ├── Preferiti.jsx → riepilogo, riproduci tutti, svuota e griglia
 │ └── SearchResults.jsx → ricerca e ordinamento
 ├── redux/
 │ ├── homeSlice.js → createAsyncThunk delle sezioni della home
 │ ├── likedSlice.js → preferiti e selettori
 │ ├── localStorage.js → loadState e saveState
+│ ├── playerSlice.js → coda, brano in corso, play e pausa, avanti e indietro
 │ ├── searchSlice.js → createAsyncThunk searchSongs
 │ └── store.js → configureStore, preloadedState e subscribe
 ├── utils/
@@ -110,6 +115,7 @@ src/
 | `home`   | brani, caricamento ed errore delle tre sezioni | no      | `caricaSezione`                 |
 | `search` | risultati, caricamento ed errore della ricerca | no      | `searchSongs`                   |
 | `liked`  | brani preferiti interi                         | sì      | `toggleLike`, `svuotaPreferiti` |
+| `player` | coda, indice del brano in corso e play/pausa   | no      | `playQueue`, `playPausa`, `avanti`, `indietro` |
 
 I preferiti sono salvati nel browser con la chiave `spotifake-stato`.
 
@@ -137,7 +143,7 @@ I preferiti sono salvati nel browser con la chiave `spotifake-stato`.
 - [React Router](https://reactrouter.com/) per le rotte e la query `?q=`
 - [React Bootstrap](https://react-bootstrap.github.io/) per griglia, bottoni, form, spinner e alert
 - [Bootstrap 5.3](https://getbootstrap.com/) per le classi utility
-- [React Icons](https://react-icons.github.io/react-icons/) con il set `fa` per casa, cuore, cestino e frecce
+- [React Icons](https://react-icons.github.io/react-icons/) con il set `fa` per casa, cuore, cestino, frecce e comandi del player
 
 ## API utilizzate
 

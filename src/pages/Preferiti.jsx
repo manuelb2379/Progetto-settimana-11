@@ -1,9 +1,10 @@
 import { Link } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 import { Button } from 'react-bootstrap';
-import { FaTrash } from 'react-icons/fa';
+import { FaTrash, FaPlay } from 'react-icons/fa';
 import SongGrid from '../components/SongGrid';
 import { selectPreferiti, svuotaPreferiti } from '../redux/likedSlice';
+import { playQueue } from '../redux/playerSlice';
 import { durataTotale } from '../utils/formato';
 
 const Preferiti = () => {
@@ -31,10 +32,18 @@ const Preferiti = () => {
       ) : (
         <>
           {/* riepilogo */}
-          <div className="d-flex align-items-center gap-3 mb-4">
+          <div className="d-flex flex-wrap align-items-center gap-3 mb-4">
             <span style={{ color: 'var(--testo-tenue)' }}>
               {preferiti.length} {preferiti.length === 1 ? 'brano' : 'brani'} · {durataTotale(preferiti)}
             </span>
+            <Button
+              size="sm"
+              className="badge-accento border-0 rounded-pill fw-bold"
+              onClick={() => dispatch(playQueue({ brani: preferiti, indice: 0 }))}
+            >
+              <FaPlay className="me-2" />
+              Riproduci tutti
+            </Button>
             <Button variant="outline-danger" size="sm" className="rounded-pill" onClick={gestisciSvuota}>
               <FaTrash className="me-2" />
               Svuota

@@ -2,6 +2,7 @@ import { configureStore } from '@reduxjs/toolkit';
 import homeReducer from './homeSlice';
 import searchReducer from './searchSlice';
 import likedReducer from './likedSlice';
+import playerReducer from './playerSlice';
 import { loadState, saveState } from './localStorage';
 
 export const store = configureStore({
@@ -9,6 +10,7 @@ export const store = configureStore({
     home: homeReducer,
     search: searchReducer,
     liked: likedReducer,
+    player: playerReducer,
   },
   preloadedState: loadState(),
 });

@@ -38,9 +38,9 @@ const SongCarousel = ({ titolo, brani, caricamento = false, errore = null }) => 
       {/* riga dei brani */}
       {!caricamento && !errore && brani.length > 0 && (
         <div className="riga-carosello" ref={riga}>
-          {brani.map((brano) => (
+          {brani.map((brano, i) => (
             <div key={brano.id} className="cella-carosello">
-              <SongCard brano={brano} />
+              <SongCard brano={brano} lista={brani} indice={i} />
             </div>
           ))}
         </div>
