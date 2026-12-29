@@ -4,6 +4,8 @@ App musicale in stile Spotify: cerchi un brano, lo ascolti e salvi i preferiti. 
 
 **[▶ Prova la demo](https://progetto-settimana-11.vercel.app)**
 
+![Pagina di un album in Spotifake, con la lista dei brani e il player in basso](Screenshot%20Spotifake.png)
+
 ![React](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=white&labelColor=555)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white&labelColor=555)
 ![Redux Toolkit](https://img.shields.io/badge/Redux%20Toolkit-764ABC?logo=redux&logoColor=white&labelColor=555)
@@ -249,4 +251,4 @@ la pagina si apre invece di dare 404.
 
 Manuel Burgalassi · [LinkedIn](https://www.linkedin.com/in/manuel-burgalassi/)
 
-Progetto individuale realizzato durante il corso Full-Stack Developer di EPICODE.
+Progetto individuale realizzato durante il corso Full-Stack AI Developer di EPICODE.
